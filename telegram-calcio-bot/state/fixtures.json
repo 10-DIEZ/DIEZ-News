@@ -88,7 +88,7 @@
       "home": "SV Werder Bremen",
       "away": "Borussia Mönchengladbach",
       "kickoff": "2026-11-27T19:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "SA",
@@ -133,7 +133,7 @@
       "home": "Real Betis Balompié",
       "away": "Rayo Vallecano de Madrid",
       "kickoff": "2026-11-28T13:00:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "SA",
@@ -142,7 +142,7 @@
       "home": "Frosinone Calcio",
       "away": "Parma Calcio 1913",
       "kickoff": "2026-11-28T14:00:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "BL1",
