@@ -290,10 +290,14 @@ DIEZ-News (`copia-diez/`, tutto tranne il registro delle notizie).
   Conference solo con squadre dei 5 campionati) e 🇮🇹 **Serie B**, tutte dall'elenco
   OddsPapi e lette insieme con una chiamata. L'elenco si legge sempre la domenica
   e il mercoledì alle 15 (la Serie B del fine settimana).
-- **Dove non ci sono i fogli il mercato pesa di più**: avviso da **3/10**,
-  confronto con Sbobet e Singbet su **ogni avviso**, e a 40 minuti il
-  🕒 **quadro dell'orario**, un messaggio con tutte le partite di quell'orario e le
-  quote di adesso con le frecce, anche sotto la soglia (non costa chiamate).
+- **Il mercato pesa di più** (i fogli delle coppe ci sono dal 28/11/2026, ma
+  sono meno precisi di quelli dei campionati): avviso da **3/10** e confronto
+  con Sbobet e Singbet su **ogni avviso**. Il rumore resta rumore: dal
+  29/11/2026 le partite sotto la soglia arrivano, come nel tuo bot, nel
+  messaggio ✅ **niente da segnalare** (senza suono). Prima c'era il 🕒 quadro
+  dell'orario con le quote di tutte le partite (`QUADRO_ORARIO`, spento).
+- **Acceso il 29/11/2026**: repository `10-DIEZ-10/DIEZ-Coppe`, giro ogni 5
+  minuti dal lavoro «Bot coppe» su cron-job.org, chiave Groq sua per il 🔎.
 - Nomi delle squadre, squadre dei 5 campionati e mercati li prende senza chiamate
   dallo stato di questo bot (`state/quote_state.json`, solo letto).
 - Consumo stimato sul suo account: circa 200-230 chiamate al mese su 250.

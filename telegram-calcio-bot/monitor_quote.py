@@ -80,8 +80,9 @@ PROFILI (dal 22/11/2026, variabile QUOTE_PROFILE):
 - "coppe": il bot di tuo fratello, nel suo repository e con la sua chiave OddsPapi (flusso
   fratello/quote-coppe.yml, che prende il codice da qui). Champions, Europa e Conference League e SERIE B
   (dove non ci sono i fogli e il mercato pesa di piu'), lette insieme con una chiamata; avviso da 3/10;
-  Sbobet e Singbet su OGNI avviso (CONFIRM_FROM); 🕒 QUADRO DELL'ORARIO a 40 minuti con tutte le partite
-  di quell'orario, anche sotto la soglia (QUADRO_ORARIO); elenco letto anche il mercoledi' (Serie B del
+  Sbobet e Singbet su OGNI avviso (CONFIRM_FROM); a 40 minuti le partite sotto la soglia nel ✅ niente da
+  segnalare, come i campionati (dal 29/11/2026; prima il 🕒 quadro dell'orario, QUADRO_ORARIO); elenco letto
+  anche il mercoledi' (Serie B del
   fine settimana); argomento "🏆 Quote coppe e B"; gruppo dal secret TELEGRAM_GROUP_ID. Lo stato sta nella
   cartella QUOTE_STATE_DIR (il suo repository); nomi delle squadre, squadre dei 5 campionati e mercati li
   prende, senza chiamate, dallo stato di questo bot (state/quote_state.json, solo letto).
@@ -260,8 +261,9 @@ FORZA_MIN_AVVISO = 3 if COPPE else 4   # avviso a 40 minuti da 4/10 in su (sotto
 FORZA_FORTE = 7                 # da 7/10: segnale forte
 CONFIRM_FROM = FORZA_MIN_AVVISO if COPPE else FORZA_FORTE   # confronto con Sbobet e Singbet da qui: sui forti,
                                 # nel profilo coppe su ogni avviso
-QUADRO_ORARIO = COPPE           # a 40 minuti anche il quadro di tutte le partite dell'orario (sotto la soglia comprese)
-NIENTE_DA_SEGNALARE = not COPPE # campionati (dal 23/11/2026): a 40 minuti un messaggio ✅ con le partite senza avviso
+QUADRO_ORARIO = False           # 🕒 quadro di tutte le partite dell'orario con le quote (coppe fino al 29/11/2026)
+NIENTE_DA_SEGNALARE = True      # a 40 minuti un messaggio ✅ con le partite senza avviso (campionati dal 23/11/2026,
+                                # coppe dal 29/11/2026: il rumore detto come tale, al posto del 🕒 quadro)
                                 # e la loro forza, cosi' il silenzio non lascia dubbi (stessa lettura, nessuna chiamata)
 CUP_BUSY_CODES = ("EL", "ECL")  # Europa e Conference League: nei giorni in cui insieme hanno piu' di...
 CUP_BUSY_MATCHES = 8            # ...8 partite (fase campionato, spareggi, ottavi)...
@@ -323,7 +325,8 @@ OA_RESERVE = 10                 # e altri 10 per le prove a mano
 TOPIC_NAME = "🏆 Quote coppe e B" if COPPE else "📈 Quote"
 TOPIC_COLOR = 16766590 if COPPE else 9367192    # giallo / verde
 KEEP_DAYS = 8                   # partite finite tenute nello stato una settimana (per "rivedi")
-LEGEND_VERSION = 10             # se cambia, la legenda viene rimandata una volta (10 = 🔎 perche', niente 📰;
+LEGEND_VERSION = 11 if COPPE else 10   # se cambia, la legenda viene rimandata una volta (11 = coppe con il ✅;
+                                # 10 = 🔎 perche', niente 📰;
                                 # 9 = ✅ niente da segnalare;
                                 # 8 = riga 🔁 altri book;
                                 # 4 = tabella unica e grafico;
@@ -3280,7 +3283,8 @@ def apertura_text(st: dict, soon: list, when: datetime, n: int, kind: str) -> st
     if lost:                                # partite del calendario che OddsPapi non ha (ancora) nell'elenco
         warn = ("\n⚠️ Non ancora nell'elenco di OddsPapi: " + ", ".join(match_title(team_names(m)) for m in lost[:6])
                 + (f" e altre {len(lost) - 6}" if len(lost) > 6 else "") + f" (riprovo {RIDOSSO_MINUTES} minuti prima)")
-    books = ("ogni avviso confrontato con Sbobet e Singbet, i forti anche a 10 minuti, e il quadro dell'orario"
+    books = ("ogni avviso confrontato con Sbobet e Singbet, i forti anche a 10 minuti"
+             + (", e il quadro dell'orario" if QUADRO_ORARIO else "")
              if COPPE else "i segnali forti confrontati con Sbobet e Singbet, poi a 10 minuti")
     return (f"{head} · {detail}{warn}\n"
             f"<i>{cups}{riep}Avvisi {RIDOSSO_MINUTES} minuti prima da forza {FORZA_MIN_AVVISO}/10{strict}; "
