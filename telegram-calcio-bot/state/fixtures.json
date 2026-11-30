@@ -106,7 +106,7 @@
       "home": "Leeds United FC",
       "away": "Coventry City FC",
       "kickoff": "2026-11-28T15:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
@@ -115,7 +115,7 @@
       "home": "Manchester United FC",
       "away": "Brentford FC",
       "kickoff": "2026-11-28T15:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -151,7 +151,7 @@
       "home": "Ipswich Town FC",
       "away": "Aston Villa FC",
       "kickoff": "2026-11-28T17:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -1716,5 +1716,5 @@
       "league": "Ligue 1"
     }
   ],
-  "teams_updated": "2026-11-29T03:47:03.171803+00:00"
+  "teams_updated": "2026-11-30T04:17:44.778168+00:00"
 }
