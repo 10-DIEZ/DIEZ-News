@@ -64,20 +64,19 @@ serve tenere niente acceso.
   richiesta (`GROQ_BATCH_SIZE`): stesse notizie e stessi riassunti con circa
   200 richieste al giorno. A ogni risposta Groq dice quante richieste restano
   a quel modello (si ricaricano piano piano nelle 24 ore; il bot le salva in
-  `state/state.json`, `groq_rl`): sul modello più forte il bot ne lascia 40 al
-  🔎 Perché del bot quote (`GROQ_QUOTE_RESERVE`), e quando in tutto ne
+  `state/state.json`, `groq_rl`), e quando in tutto ne
   restano meno di 15 (`GROQ_KEY_RESERVE`) le notizie generali italiane escono
   con il testo del sito e quelle estere vengono saltate, così i riassunti che
   restano vanno a conferenze, infortuni e formazioni. Se in una risposta una
   notizia manca o non torna con il suo titolo, esce con la traduzione di
   riserva. Due richieste allo stesso modello sono distanziate di 6,5 secondi.
-  **Dal 27/11/2026 il modello più forte (`openai/gpt-oss-120b`, tetto
-  gratuito 200.000 token in 24 ore) è prima di tutto per il 🔎 Perché del
-  bot quote**: le notizie ne usano al massimo 150.000 token nelle ultime 24
-  ore (`GROQ_NEWS_TOKEN_CAP`), poi passano al modello successivo
-  (`openai/gpt-oss-20b`). Stesse notizie, stessi riassunti: cambia solo il
-  modello che li scrive. Il conto ora per ora è in `state/state.json`
-  (`groq_tok_hours`).
+  **Dal 4/12/2026 Groq è tutto per le notizie**: il 🔎 Perché del bot quote è
+  spento, quindi niente più parte tenuta da parte per lui (dal 27/11 al 4/12
+  le notizie usavano al massimo 150.000 token in 24 ore sul modello più forte
+  e lasciavano 40 richieste al bot quote). Il meccanismo resta: per rimetterlo
+  `GROQ_NEWS_TOKEN_CAP = {"openai/gpt-oss-120b": 150000}` e
+  `GROQ_QUOTE_RESERVE = {"openai/gpt-oss-120b": 40}`. Il conto dei token ora
+  per ora è in `state/state.json` (`groq_tok_hours`).
 - **Foto**: se Telegram non riesce a scaricare la foto dal sito, la scarica il
   bot e gliela carica; solo se non ci riesce nemmeno lui la notizia esce senza
   foto.
@@ -148,7 +147,10 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   🟠 Europa e 🟢 Conference League, nelle sere in cui insieme hanno più di 8
   partite, **solo da 6/10** (`CUP_BUSY_MATCHES`, `FORZA_MIN_BUSY`). Gli avvisi
   della stessa ora partono **dal più forte**. Il
-  messaggio ha, in quest'ordine: il segnale principale con la forza; una
+  messaggio (**snello dal 4/12/2026**) ha, in quest'ordine: il segnale
+  principale con la **probabilità** dall'apertura ad adesso (senza il margine
+  del book, es. «Calo forte Cagliari 35% → 42%»; non si scrive se va al
+  contrario del segnale), la forza e i book d'accordo; una
   **tabella unica**
   apertura/adesso (Pinnacle) con 1X2, asiatico, linea gol, Over 2,5, GG e,
   sotto, **gol attesi** e **corner attesi** di ogni squadra (quanti se ne
@@ -158,16 +160,20 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   il **📊 grafico** della direzione della partita, cioè la quota della
   favorita (o della squadra su cui si muove il mercato) dall'apertura ad
   adesso in 22 barre a tempi uguali (barra alta = quota alta; un punto per
-  ogni lettura del bot), con sotto il **🔎 Perché** (vedi sotto; se manca,
-  la riga **⏱** quando si è mossa: di colpo o piano piano, con il pezzo più
-  grosso e le quote, e cosa è successo dopo le formazioni) e **↩️** se è
-  tornata indietro di almeno un quinto (fin dove era arrivata e quando:
-  forza −1, oltre metà −2); **Si muovono anche** (linea gol, GG, gol e corner
-  attesi che si sono mossi, senza grafico); la **💡 lettura**, il colore da
-  mettere nella riga «Mercato» della Direzione generale e il pronostico con la
-  quota giusta.
-- **🔎 Perché (dal 27/11/2026)**: subito sotto le barre del grafico, in una
-  riga: come e quando si è mossa la quota (la scrive il bot dai dati del
+  ogni lettura del bot), con sotto la riga **⏱** quando si è mossa (di colpo
+  o piano piano, con il pezzo più grosso e le quote, e cosa è successo dopo le
+  formazioni) e **↩️** se è tornata indietro di almeno un quinto (fin dove era
+  arrivata e quando: forza −1, oltre metà −2); **Si muovono anche** (linea
+  gol e GG con la quota e tra parentesi la probabilità, es. «Under 2,5 2,24 →
+  1,92 (43% → 50%)», gol e corner attesi che si sono mossi, senza grafico).
+  **Tolti dal 4/12/2026** (non li guardavi quasi mai): la 💡 lettura, la riga
+  «Mercato» (il colore è già nel 🟢/🔴 del segnale), il 🎯 pronostico con la
+  quota giusta e la riga finale «Pinnacle · dall'apertura → adesso». Per
+  rimetterli: `AVVISO_SNELLO = False` in cima a `monitor_quote.py`.
+- **🔎 Perché: SPENTO dal 4/12/2026** (il motivo lo cerchi tu con una ricerca
+  più approfondita; al suo posto è tornata la riga ⏱). Il codice resta: per
+  riaccenderlo `PERCHE_ON = True`. Com'era, dal 27/11/2026: subito sotto le
+  barre del grafico, in una riga: come e quando si è mossa la quota (la scrive il bot dai dati del
   grafico, es. «Salita soprattutto oggi pomeriggio») e il possibile motivo:
   «Possibile motivo: Miranda non ha recuperato (notizia di ieri pomeriggio)».
   La notizia la sceglie Groq (gratis, lo stesso `GROQ_API_KEY` del bot
@@ -185,15 +191,21 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
 - **✅ Niente da segnalare (dal 23/11/2026)**: dopo gli avvisi di ogni orario,
   un messaggio **senza suono** con le partite di quell'orario che non hanno
   avuto l'avviso, una riga ciascuna dalla più mossa: «quote quasi ferme»
-  oppure la forza e il mercato che si è mosso (es. «forza 2/10 sulla linea
-  gol»); l'ora tra parentesi se diversa da quella del titolo. Se nello stesso
+  oppure la forza (sotto la soglia = rumore) e **cosa si è mosso, nel suo
+  verso, con la quota** (dal 4/12/2026; prima diceva solo «sul segno»):
+  «forza 3/10 · verso il 2: Barcellona 1,45 → 1,40», «verso l'1: AH Deportivo
+  +2 1,95 → 1,88» (se il 1X2 non lo mostra), «gol verso l'Under: linea 2,75 →
+  2,5», «gol verso l'Over: Over 2,5 1,90 → 1,84», «verso il GG: GG 1,80 →
+  1,72»; gli altri mercati mossi in breve con la loro forza («· anche gol
+  verso l'Under (2/10)»). L'ora tra parentesi se diversa da quella del
+  titolo. Se nello stesso
   orario c'erano avvisi o partite non controllate il titolo è «Le altre delle
   …». Usa la stessa lettura dei 40 minuti: **nessuna chiamata in più**. Se le
   partite sono tutte con l'avviso non arriva. Si spegne in cima a
   `monitor_quote.py` (`NIENTE_DA_SEGNALARE`). Nel controllo a mano diventa
   «🔎 Controllo a mano · …: niente da segnalare».
 - **📰 Notizie sotto l'avviso: SPENTE dal 27/11/2026** (rendevano tutto più
-  pesante da vedere; le notizie adesso servono al 🔎 Perché). Per riaccenderle:
+  pesante da vedere). Per riaccenderle:
   `NOTIZIE_SOTTO_AVVISO = True`. Com'erano: subito dopo ogni avviso (40 minuti prima e
   ultimi minuti), in risposta, arrivava un messaggio con le notizie delle due
   squadre delle ultime 36 ore: conferenze stampa, infortuni, formazioni e
@@ -270,9 +282,10 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   apertura = aggiorna subito l'elenco, riepilogo = riepilogo subito di domani,
   rivedi = rilegge le partite già giocate negli ultimi 8 giorni come 40 minuti
   prima: con «partita» vuoto il conto forti/medi/rumore e le 3 più forti, con
-  una squadra il messaggio di quella partita; perche = prova del 🔎 Perché:
-  l'avviso come sarebbe adesso, con le quote dell'ultima lettura del bot
-  (nessuna chiamata OddsPapi, una chiamata Groq per partita), per la prossima
+  una squadra il messaggio di quella partita; perche = prova dell'avviso
+  («🧪 PROVA AVVISO»; con il 🔎 acceso «PROVA PERCHÉ» e una chiamata Groq per
+  partita): l'avviso come sarebbe adesso, con le quote dell'ultima lettura del
+  bot (nessuna chiamata OddsPapi), per la prossima
   partita della squadra scritta in «partita» o, se vuoto, per le 3 partite più
   mosse dei prossimi 3 giorni; esempio = prova grafica nel
   gruppo con quote vere, la legenda, tre avvisi (un calo che tiene, uno
@@ -306,7 +319,8 @@ DIEZ-News (`copia-diez/`, tutto tranne il registro delle notizie).
   messaggio ✅ **niente da segnalare** (senza suono). Prima c'era il 🕒 quadro
   dell'orario con le quote di tutte le partite (`QUADRO_ORARIO`, spento).
 - **Acceso il 29/11/2026**: repository `10-DIEZ-10/DIEZ-Coppe`, giro ogni 5
-  minuti dal lavoro «Bot coppe» su cron-job.org, chiave Groq sua per il 🔎.
+  minuti dal lavoro «Bot coppe» su cron-job.org. La chiave Groq sua serviva
+  solo al 🔎 (spento dal 4/12/2026): può restare, non si usa.
 - Nomi delle squadre, squadre dei 5 campionati e mercati li prende senza chiamate
   dallo stato di questo bot (`state/quote_state.json`, solo letto).
 - Consumo stimato sul suo account: circa 200-230 chiamate al mese su 250.
@@ -328,7 +342,7 @@ DIEZ-News (`copia-diez/`, tutto tranne il registro delle notizie).
    |---|---|
    | `TELEGRAM_BOT_TOKEN` | il bot Telegram |
    | `TELEGRAM_CHAT_ID` | la chat privata col bot (avvisi di servizio) |
-   | `GROQ_API_KEY` | riassunti in italiano (piano gratuito); anche il 🔎 Perché degli avvisi quote |
+   | `GROQ_API_KEY` | riassunti in italiano (piano gratuito); serviva anche al 🔎 Perché degli avvisi quote (spento dal 4/12/2026) |
    | `FOOTBALL_DATA_API_KEY` | calendario e squadre (football-data.org, piano gratuito) |
    | `ODDSPAPI_API_KEY` | quote (OddsPapi, piano gratuito: 250 chiamate al mese) |
    | `ODDS_API_KEY` | altri book, secondo parere (The Odds API, piano gratuito: 500 crediti al mese) |
@@ -372,8 +386,7 @@ Tutto in `config.py`:
   successivo. Le notizie dei feed diretti continuano ad arrivare.
 - Piani gratuiti: Groq (riassunti) è l'unico vicino al tetto giornaliero
   (dal 14/12/2026 100 richieste al giorno per modello), per questo le notizie
-  vanno a gruppi e il bot tiene il conto delle richieste rimaste (e lascia la
-  sua parte al 🔎 del bot quote); football-data,
+  vanno a gruppi e il bot tiene il conto delle richieste rimaste; football-data,
   Telegram, cron-job.org e GitHub Actions (repository pubblico) hanno margine
   ampio; OddsPapi usa circa 200-210 chiamate al mese su 250 (vedi «Consumo»
   nella parte del bot quote).

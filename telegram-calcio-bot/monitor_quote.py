@@ -292,11 +292,16 @@ NOTIZIE_SOTTO_AVVISO = False    # dopo ogni avviso, in risposta, le notizie dell
 NOTIZIE_ORE = 36                # notizie delle ultime 36 ore...
 NOTIZIE_PER_SQUADRA = 4         # ...al massimo 4 per squadra (conferenze, infortuni, formazioni, allenatore)
 
-# 🔎 PERCHE' (dal 27/11/2026): sotto il grafico dell'avviso, come e quando si e' mossa la quota (scritto dal bot) e il
-# possibile motivo: la notizia delle due squadre (registro del bot notizie) che va nello stesso verso, scelta e
-# riassunta da Groq (gratis, segreto GROQ_API_KEY, lo stesso del bot notizie), o "nessuna notizia lo spiega". Senza
-# la chiave, oltre il tetto del giro o se Groq non risponde, al suo posto resta la riga ⏱. Nessuna chiamata OddsPapi.
-PERCHE_ON = True
+# 🔎 PERCHE' (dal 27/11 al 4/12/2026, poi spento: il motivo lo cerchi tu con una ricerca piu' approfondita): sotto il
+# grafico dell'avviso, come e quando si e' mossa la quota (scritto dal bot) e il possibile motivo: la notizia delle
+# due squadre (registro del bot notizie) che va nello stesso verso, scelta e riassunta da Groq (gratis, segreto
+# GROQ_API_KEY, lo stesso del bot notizie), o "nessuna notizia lo spiega". Spento, senza la chiave, oltre il tetto del
+# giro o se Groq non risponde, al suo posto resta la riga ⏱. Nessuna chiamata OddsPapi. True = di nuovo acceso.
+PERCHE_ON = False
+# AVVISO SNELLO (dal 4/12/2026): nell'avviso solo il segnale con la forza, la tabella, il grafico con gli orari (⏱) e
+# le quote che si muovono con le percentuali. Tolti la 💡 lettura, la riga «Mercato» (il colore e' gia' nel 🟢/🔴 del
+# segnale), il 🎯 pronostico e la riga finale «Pinnacle · dall'apertura → adesso». False = di nuovo come prima.
+AVVISO_SNELLO = True
 PERCHE_ORE = 48                 # notizie delle 48 ore prima della lettura (il registro del bot notizie tiene 48 ore)
 PERCHE_PER_SQUADRA = 8          # al massimo 8 notizie per squadra (conferenze, infortuni, formazioni, allenatore)
 PERCHE_MAX_GIRO = 10            # al massimo 10 chiamate Groq per giro
@@ -325,7 +330,8 @@ OA_RESERVE = 10                 # e altri 10 per le prove a mano
 TOPIC_NAME = "🏆 Quote coppe e B" if COPPE else "📈 Quote"
 TOPIC_COLOR = 16766590 if COPPE else 9367192    # giallo / verde
 KEEP_DAYS = 8                   # partite finite tenute nello stato una settimana (per "rivedi")
-LEGEND_VERSION = 11 if COPPE else 10   # se cambia, la legenda viene rimandata una volta (11 = coppe con il ✅;
+LEGEND_VERSION = 12 if COPPE else 11   # se cambia, la legenda viene rimandata una volta (12/11 = avviso snello,
+                                # senza 🔎, ✅ con quello che si muove; 11 = coppe con il ✅;
                                 # 10 = 🔎 perche', niente 📰;
                                 # 9 = ✅ niente da segnalare;
                                 # 8 = riga 🔁 altri book;
@@ -2546,8 +2552,48 @@ def _prob_change(an: dict, team: str, sep: str = " → ") -> str:
     return f"{round(novig(a)[i] * 100)}%{sep}{round(novig(b)[i] * 100)}%"
 
 
+def signal_quote(an: dict, s: dict, names: dict, team: str | None = None) -> tuple | None:
+    """La quota che si muove con un segnale, dall'apertura ad adesso, con la probabilita' senza margine: (nome, quota
+    apertura, quota adesso, probabilita' apertura, probabilita' adesso). Segno: 1X2 della squadra del giudizio (o di
+    'team', o di quella verso cui va il mercato); gol: Over o Under nel verso del movimento, sulla linea 2,5 se c'e'
+    (quella della tabella), se no sulla linea gol dell'apertura; GG o NG."""
+    a, b = an.get("a") or {}, an.get("b") or {}
+    if s["fam"] == "side":
+        t = team or an.get("team") or ("home" if s["dir"] > 0 else "away")
+        if not (a.get("x") and b.get("x")):
+            return None
+        i = 0 if t == "home" else 2
+        return names[t], a["x"][i], b["x"][i], novig(a["x"])[i], novig(b["x"])[i]
+    k = 0 if s["dir"] > 0 else 1
+    if s["fam"] == "gol":
+        for key in ["2.5"] + ([f"{a['ou'][0]:g}"] if a.get("ou") else []):
+            pa, pb = (a.get("lines") or {}).get(key), (b.get("lines") or {}).get(key)
+            if pa and pb:
+                return f"{'Over' if k == 0 else 'Under'} {fmt_goal(float(key))}", pa[k], pb[k], novig(pa)[k], novig(pb)[k]
+        return None
+    if a.get("gg") and b.get("gg"):
+        return ("GG" if k == 0 else "NG"), a["gg"][k], b["gg"][k], novig(a["gg"])[k], novig(b["gg"])[k]
+    return None
+
+
+def pct_text(pa: float, pb: float) -> str:
+    """Probabilita' senza margine dall'apertura ad adesso: '35% → 42%'."""
+    return f"{round(pa * 100)}% → {round(pb * 100)}%"
+
+
+def quote_agrees(q: tuple | None, up: bool = True) -> bool:
+    """La probabilita' della quota (signal_quote) va nel verso del segnale, a percentuali intere diverse: su per la
+    squadra o l'esito verso cui va il mercato, giu' per la favorita che perde fiducia (up=False). Se no (es. segnale
+    sull'asiatico con il 1X2 quasi fermo) la percentuale non si scrive: direbbe il contrario del segnale."""
+    if not q:
+        return False
+    pa, pb = round(q[3] * 100), round(q[4] * 100)
+    return pb > pa if up else pb < pa
+
+
 def signal_head(an: dict, s: dict, names: dict, short: bool = False) -> str:
-    """Riga del segnale: giudizio (stessi colori del foglio Mercato), forza, book d'accordo."""
+    """Riga del segnale: giudizio (stessi colori del foglio Mercato), probabilita' dall'apertura ad adesso, forza,
+    book d'accordo."""
     if s["fam"] == "side":
         team = esc(names[an["team"]])
         head = {"verde_forte": f"🟢🟢 <b>Calo forte {team}</b>", "verde": f"🟢 <b>Calo {team}</b>",
@@ -2556,10 +2602,18 @@ def signal_head(an: dict, s: dict, names: dict, short: bool = False) -> str:
         if short:
             ch = _prob_change(an, an["team"], "→")
             head += (f" {ch}" if ch else "") + f" · {COLOR_TXT[an['color']]}"
-    elif s["fam"] == "gol":
-        head = "📈 <b>Gol verso l'Over</b>" if s["dir"] > 0 else "📉 <b>Gol verso l'Under</b>"
+        else:
+            q = signal_quote(an, s, names)
+            if quote_agrees(q, up=an["color"] in ("verde", "verde_forte")):
+                head += f" {pct_text(q[3], q[4])}"
     else:
-        head = "⚽ <b>GG più probabile</b>" if s["dir"] > 0 else "⚽ <b>NG più probabile</b>"
+        if s["fam"] == "gol":
+            head = "📈 <b>Gol verso l'Over</b>" if s["dir"] > 0 else "📉 <b>Gol verso l'Under</b>"
+        else:
+            head = "⚽ <b>GG più probabile</b>" if s["dir"] > 0 else "⚽ <b>NG più probabile</b>"
+        q = None if short else signal_quote(an, s, names)
+        if quote_agrees(q):
+            head += f" · {q[0]} {pct_text(q[3], q[4])}"
     head += f" · forza <b>{s['forza']}/10</b>"
     if not short:
         if s["n"] > 1:
@@ -2743,21 +2797,17 @@ def moved_lines(an: dict, names: dict, main: dict | None) -> list:
     for sg in an["shown"]:
         if sg is main:
             continue
+        q = signal_quote(an, sg, names)
+        quote = f" · {q[0]} {fmt_num(q[1])} → {fmt_num(q[2])} ({pct_text(q[3], q[4])})" if quote_agrees(q) else ""
         if sg["fam"] == "gol":
             over = sg["dir"] > 0
             txt = f"{'📈' if over else '📉'} Gol verso l'{'Over' if over else 'Under'} · forza {sg['forza']}/10"
             if a.get("ou") and b.get("ou") and abs(a["ou"][0] - b["ou"][0]) > 1e-9:
                 txt += f" · linea {fmt_goal(a['ou'][0])} → {fmt_goal(b['ou'][0])}"
-            oa, ob = (a.get("lines") or {}).get("2.5"), (b.get("lines") or {}).get("2.5")
-            if oa and ob:
-                txt += f" · Over 2,5 {fmt_num(oa[0])} → {fmt_num(ob[0])}"
-            out.append(txt)
+            out.append(txt + quote)
         elif sg["fam"] == "gg":
-            yes, k = sg["dir"] > 0, (0 if sg["dir"] > 0 else 1)
-            txt = f"⚽ {'GG' if yes else 'NG'} più probabile · forza {sg['forza']}/10"
-            if a.get("gg") and b.get("gg"):
-                txt += f" · {'GG' if yes else 'NG'} {fmt_num(a['gg'][k])} → {fmt_num(b['gg'][k])}"
-            out.append(txt)
+            yes = sg["dir"] > 0
+            out.append(f"⚽ {'GG' if yes else 'NG'} più probabile · forza {sg['forza']}/10{quote}")
         else:
             out.append(signal_head(an, sg, names))
     icons = {"tc": "🚩 Corner", "tg": "⚽ Gol", "ts": "👟 Tiri in porta"}
@@ -2780,9 +2830,10 @@ def moved_lines(an: dict, names: dict, main: dict | None) -> list:
 
 def build_message(m: dict, names: dict, an: dict, base_at: datetime, first: bool, note: str = "formazioni uscite",
                   prefix: str = "") -> str:
-    """Avviso a ridosso (una partita): il segnale principale con forza e book d'accordo, la TABELLA UNICA (quote della
-    partita, corner e gol delle squadre), il GRAFICO della direzione della partita con gli orari, gli altri movimenti
-    buoni, la 💡 lettura, il colore per la riga Mercato e il pronostico con la quota giusta."""
+    """Avviso a ridosso (una partita): il segnale principale con la probabilita', la forza e i book d'accordo, la
+    TABELLA UNICA (quote della partita, corner e gol delle squadre), il GRAFICO della direzione della partita con gli
+    orari e gli altri movimenti buoni con quote e percentuali. Solo con AVVISO_SNELLO = False anche la 💡 lettura, il
+    colore per la riga Mercato, il pronostico con la quota giusta e la riga finale con book e finestra."""
     lg = COMPS_Q.get(m["code"], {"flag": ""})
     main = next((sg for sg in an["shown"] if sg["fam"] == "side"), None) or \
         (max(an["shown"], key=lambda sg: sg["forza"]) if an["shown"] else None)
@@ -2798,12 +2849,14 @@ def build_message(m: dict, names: dict, an: dict, base_at: datetime, first: bool
         chart = [r for r in chart if not r.startswith("⏱")] + [f"🔎 <b>Perché</b>: {esc(why)}"] \
             + ([an["ritorno"]] if an.get("ritorno") else [])
     others = moved_lines(an, names, main)
-    end = [lettura(an, names, why=bool(why))]
-    if an["color"]:
-        end.append(f"Mercato: <b>{COLOR_TXT[an['color']]}</b> a {esc(names[an['team']])}")
-    end.append(picks_text(an, names))
-    end.append(f"<i>{BOOK_LABEL.get(an['ref'], '')} · {base_label(base_at, first)} → adesso ({when_text(an['at'])})"
-               f"{', ' + note if note else ''}</i>")
+    end = []
+    if not AVVISO_SNELLO:                       # dal 4/12/2026 tolti: lettura, Mercato, pronostico e riga finale
+        end.append(lettura(an, names, why=bool(why)))
+        if an["color"]:
+            end.append(f"Mercato: <b>{COLOR_TXT[an['color']]}</b> a {esc(names[an['team']])}")
+        end.append(picks_text(an, names))
+        end.append(f"<i>{BOOK_LABEL.get(an['ref'], '')} · {base_label(base_at, first)} → adesso "
+                   f"({when_text(an['at'])}){', ' + note if note else ''}</i>")
     blocks = [top, [table] + ([f"<i>{esc(tnote)}</i>"] if tnote else []), chart,
               (["<b>Si muovono anche</b>"] + others) if others else [], end]
     return "\n\n".join("\n".join(r for r in bl if r) for bl in blocks if any(bl))
@@ -2925,12 +2978,51 @@ def quadro_row(m: dict, names: dict, an: dict, alert: bool) -> str:
     return f"{title} · {tag}" + (f"\n{' · '.join(bits)}" if bits else "")
 
 
-CALM_FAM = {"side": "sul segno", "gol": "sulla linea gol", "gg": "sul GG"}
+def calm_where(s: dict) -> str:
+    """✅ verso dove va un movimento, in breve: 'verso l'1' / 'verso il 2' (segno), 'gol verso l'Over' / 'l'Under',
+    'verso il GG' / 'il NG'."""
+    up = s["dir"] > 0
+    if s["fam"] == "side":
+        return "verso l'1" if up else "verso il 2"
+    if s["fam"] == "gol":
+        return "gol verso l'Over" if up else "gol verso l'Under"
+    return "verso il GG" if up else "verso il NG"
+
+
+def calm_move(an: dict, s: dict, names: dict) -> str:
+    """✅ il movimento di un segnale sotto la soglia, con la quota che si muove (dall'apertura ad adesso, Pinnacle):
+    'verso il 2: Barcellona 1,45 → 1,40' · 'verso l'1: AH Deportivo +2 1,95 → 1,88' · 'gol verso l'Under: linea
+    2,75 → 2,5' · 'gol verso l'Over: Over 2,5 1,90 → 1,84' · 'verso il GG: GG 1,80 → 1,72'. Segno: la quota 1X2 della
+    squadra verso cui va il mercato, se e' scesa; se no l'handicap asiatico (della squadra di casa, come in tabella) se
+    la linea e' cambiata, se no la quota asiatica della squadra sulla linea dell'apertura, se e' scesa. Senza una
+    quota scesa nel verso del movimento, solo il verso."""
+    a, b = an.get("a") or {}, an.get("b") or {}
+    txt = calm_where(s)
+    if s["fam"] == "side":
+        t = "home" if s["dir"] > 0 else "away"
+        q = signal_quote(an, s, names, team=t)
+        if q and q[2] <= q[1] - 0.005:
+            return f"{txt}: {esc(q[0])} {fmt_num(q[1])} → {fmt_num(q[2])}"
+        if a.get("ah") and b.get("ah"):
+            line = a["ah"][0]
+            if abs(b["ah"][0] - line) > 1e-9:
+                return f"{txt}: handicap {esc(names['home'])} {fmt_line(line)} → {fmt_line(b['ah'][0])}"
+            now = (b.get("ah_lines") or {}).get(f"{line:g}") or b["ah"][1:]
+            i = 0 if t == "home" else 1
+            if now[i] <= a["ah"][1 + i] - 0.005:
+                return (f"{txt}: AH {esc(names[t])} {fmt_line(line if t == 'home' else -line)} "
+                        f"{fmt_num(a['ah'][1 + i])} → {fmt_num(now[i])}")
+        return txt
+    if s["fam"] == "gol" and a.get("ou") and b.get("ou") and abs(a["ou"][0] - b["ou"][0]) > 1e-9:
+        return f"{txt}: linea {fmt_goal(a['ou'][0])} → {fmt_goal(b['ou'][0])}"
+    q = signal_quote(an, s, names)
+    return f"{txt}: {q[0]} {fmt_num(q[1])} → {fmt_num(q[2])}" if q and q[2] <= q[1] - 0.005 else txt
 
 
 def calm_row(m: dict, names: dict, an: dict, floor: int, first: datetime) -> str:
-    """Una partita senza avviso nel messaggio ✅ niente da segnalare (profilo campionati): una riga sola, con la
-    forza e il mercato che si e' mosso di piu' (l'orario solo se diverso da quello del messaggio)."""
+    """Una partita senza avviso nel messaggio ✅ niente da segnalare: una riga sola, con la forza (sotto la soglia =
+    rumore) e cosa si e' mosso, nel suo verso: il movimento piu' forte con la sua quota, gli altri (al massimo due)
+    in breve con la loro forza. L'orario solo se diverso da quello del messaggio."""
     lg = COMPS_Q.get(m["code"], {"flag": ""})
     ora = f" ({m['ko'].astimezone(ROME):%H:%M})" if abs((m["ko"] - first).total_seconds()) >= 60 else ""
     title = f"{lg['flag']} {match_title(names)}{ora}"
@@ -2938,9 +3030,12 @@ def calm_row(m: dict, names: dict, an: dict, floor: int, first: datetime) -> str
         return f"{title} · quote non trovate"
     if not an["sigs"]:
         return f"{title} · quote quasi ferme"
-    where = CALM_FAM.get(max(an["sigs"], key=lambda s: s["forza"])["fam"])
+    sigs = sorted(an["sigs"], key=lambda s: (-s["forza"], {"side": 0, "gol": 1, "gg": 2}[s["fam"]]))
+    row = f"{title} · forza {sigs[0]['forza']}/10 · {calm_move(an, sigs[0], names)}"
+    if len(sigs) > 1:
+        row += " · anche " + ", ".join(f"{calm_where(s)} ({s['forza']}/10)" for s in sigs[1:3])
     busy = f", sotto la soglia di stasera ({floor}/10)" if an["forza"] >= FORZA_MIN_AVVISO else ""
-    return f"{title} · forza {an['forza']}/10" + (f" {where}" if where else "") + busy
+    return row + busy
 
 
 def calm_messages(first: datetime, entries: list, others: bool, manual: bool = False) -> list:
@@ -3012,8 +3107,9 @@ LEGEND = ("📖 <b>Come leggere i messaggi delle quote</b>\n\n"
           + ("• insieme agli avvisi, 🕒 il <b>quadro dell'orario</b>: tutte le partite di quell'orario con le quote di "
              "adesso e le frecce dall'apertura, anche quelle sotto la soglia\n" if QUADRO_ORARIO else "")
           + ("• le partite di quell'orario senza avviso arrivano insieme in un messaggio ✅ <b>niente da segnalare</b> "
-             "(senza suono), con la forza di ognuna: così sai che sono state controllate\n"
-             if NIENTE_DA_SEGNALARE else "") +
+             "(senza suono), con la forza di ognuna e cosa si è mosso, con la quota: verso l'1 o il 2, gol verso "
+             "l'Over o l'Under, verso il GG o il NG. Così sai che sono state controllate, e sotto la soglia è "
+             "rumore\n" if NIENTE_DA_SEGNALARE else "") +
           f"• circa 10 minuti prima, <b>solo dove a {RIDOSSO_MINUTES} minuti c'era un segnale forte</b> "
           f"({FORZA_FORTE}/10 o più): ⚠️ ribaltone se adesso non c'è più · 🚨 se alla stessa ora nasce un altro "
           "movimento forte\n"
@@ -3039,7 +3135,8 @@ LEGEND = ("📖 <b>Come leggere i messaggi delle quote</b>\n\n"
           f"{FORZA_MIN_AVVISO} rumore: a {RIDOSSO_MINUTES} minuti nessun avviso"
           + (" (solo una riga nel ✅)" if NIENTE_DA_SEGNALARE else "") + "\n\n"
           f"<b>Avviso {RIDOSSO_MINUTES} minuti prima</b>\n"
-          "In alto il segnale principale, con la forza\n"
+          "In alto il segnale principale con la <b>probabilità</b> dall'apertura ad adesso (senza il margine del "
+          "book: 35% → 42% = più probabile), la forza e i book d'accordo\n"
           "<b>Tabella</b> (Pinnacle, apertura e adesso): 1X2 · AH = handicap asiatico della squadra di casa "
           "(▼ = casa più favorita) · Linea gol (▲ = più gol attesi) · Over 2,5 · GG; sotto, <b>gol attesi</b> e "
           "<b>corner attesi</b> di ogni squadra: quanti se ne aspetta il mercato, ricavati dalle quote (▲ = di più; "
@@ -3055,23 +3152,26 @@ LEGEND = ("📖 <b>Come leggere i messaggi delle quote</b>\n\n"
           + "⏱ quando si è mossa (di colpo o piano piano) e cosa è successo dopo le formazioni · ↩️ se è tornata "
           "indietro di almeno un quinto: fin dove era arrivata e quando (un po' indietro: forza −1 · più di metà: "
           "forza −2)\n"
-          "<b>Si muovono anche</b>: gli altri movimenti buoni (linea gol, GG, gol e corner attesi delle squadre), "
-          "senza grafico\n"
-          "💡 <b>Lettura</b>: cosa può voler dire il movimento per la giocata: non è una verità\n"
+          "<b>Si muovono anche</b>: gli altri movimenti buoni, senza grafico: linea gol e GG con la quota e tra "
+          "parentesi la probabilità, es. Over 2,5 1,90 → 1,75 (52% → 56%); gol e corner attesi delle squadre\n"
+          + ("" if AVVISO_SNELLO else "💡 <b>Lettura</b>: cosa può voler dire il movimento per la giocata: non è una "
+             "verità\n")
           + (f"📰 <b>Notizie</b> (in risposta all'avviso): conferenze, infortuni, formazioni e allenatore delle due "
              f"squadre delle ultime {NOTIZIE_ORE} ore, al massimo {NOTIZIE_PER_SQUADRA} per squadra; tocca il "
              "titolo per aprire la notizia" + (" (solo per le squadre dei 5 campionati)" if COPPE else "") + "\n"
              if NOTIZIE_SOTTO_AVVISO else "") + "\n"
-          "<b>Giudizio</b>" + ("" if COPPE else " (colore per la riga «Mercato» del foglio)") + "\n"
+          "<b>Giudizio</b>" + ("" if COPPE else " (il 🟢/🔴 del segnale è il colore per la riga «Mercato» del foglio)")
+          + "\n"
           "🟢🟢 calo forte: linea asiatica spostata verso la squadra → Verde forte\n"
           "🟢 calo: stessa linea, quota scesa → Verde\n"
           "🔴 si alza la quota della favorita → Rosso · 🔴🔴 di mezzo gol → Rosso forte\n"
-          "📈 📉 linea gol su o giù · ⚽ Goal/No Goal\n\n"
-          "<b>🎯 Pronostico dalle quote</b> (solo dall'andamento delle quote, non è un'analisi della partita)\n"
-          "calo forte → segno secco · calo → doppia chance · favorita in salita → doppia chance contro di lei e la "
-          "sfavorita che segna · linea gol su → Over · giù → Under · GG/NG\n"
-          "Tra parentesi la probabilità di adesso senza margine e la <b>quota giusta</b>: se il tuo book paga di "
-          "più, c'è valore.")
+          "📈 📉 linea gol su o giù · ⚽ Goal/No Goal"
+          + ("" if AVVISO_SNELLO and not RIEPILOGO_AUTO else
+             "\n\n<b>🎯 Pronostico dalle quote</b> (solo dall'andamento delle quote, non è un'analisi della partita)\n"
+             "calo forte → segno secco · calo → doppia chance · favorita in salita → doppia chance contro di lei e la "
+             "sfavorita che segna · linea gol su → Over · giù → Under · GG/NG\n"
+             "Tra parentesi la probabilità di adesso senza margine e la <b>quota giusta</b>: se il tuo book paga di "
+             "più, c'è valore."))
 
 
 # =====================================================================
@@ -4880,9 +4980,9 @@ PROVA_PERCHE_N = 3                  # prova del 🔎: le 3 partite piu' mosse de
 
 
 def do_perche(st: dict, topic: QuoteTopic, cal: list, query: str = "") -> None:
-    """Prova del 🔎 PERCHE', senza chiamate OddsPapi: l'avviso come sarebbe adesso, con le quote dell'ultima lettura del
-    bot e il 🔎 scritto da Groq. Con una squadra la sua prossima partita; se no (o con una competizione) le
-    PROVA_PERCHE_N partite piu' mosse dei prossimi 3 giorni."""
+    """Prova dell'AVVISO (e del 🔎 PERCHE' se acceso), senza chiamate OddsPapi: l'avviso come sarebbe adesso, con le
+    quote dell'ultima lettura del bot (e il 🔎 scritto da Groq). Con una squadra la sua prossima partita; se no (o con
+    una competizione) le PROVA_PERCHE_N partite piu' mosse dei prossimi 3 giorni."""
     now = now_utc()
     future = [m for m in filter_matches(cal, query) if now < m["ko"] <= now + timedelta(days=3)]
     one = bool(query) and not query_codes(query)
@@ -4896,15 +4996,16 @@ def do_perche(st: dict, topic: QuoteTopic, cal: list, query: str = "") -> None:
             continue
         rows.append((m, names, analyze(R, m["ko"]), R))
     if not rows:
-        topic.send(f"🧪 <b>Prova perché</b>: nessuna partita con quote lette nei prossimi 3 giorni"
+        topic.send(f"🧪 <b>{'Prova perché' if PERCHE_ON else 'Prova avviso'}</b>: nessuna partita con quote lette "
+                   f"nei prossimi 3 giorni"
                    f"{' per ' + esc(query) if query else ''}.")
         return
-    if not GROQ_API_KEY:
+    if PERCHE_ON and not GROQ_API_KEY:
         print("Prova perché: manca il secret GROQ_API_KEY, al posto del 🔎 resta il ⏱")
     for m, names, an, R in sorted(rows, key=lambda r: (-r[2]["forza"], r[0]["ko"]))[:PROVA_PERCHE_N]:
         add_perche(m, names, an)
         topic.send(build_message(m, names, an, R["base_at"], R["first"], "prova con l'ultima lettura del bot",
-                                 prefix="🧪 <b>PROVA PERCHÉ</b> · "))
+                                 prefix=f"🧪 <b>{'PROVA PERCHÉ' if PERCHE_ON else 'PROVA AVVISO'}</b> · "))
         time.sleep(SEND_DELAY_GROUP_SECONDS)
     st["log"].append(f"{now_utc().isoformat(timespec='minutes')} prova perché: {len(rows)} partite lette")
 

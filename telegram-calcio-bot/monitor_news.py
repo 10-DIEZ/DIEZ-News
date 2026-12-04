@@ -129,13 +129,11 @@ PRESS_QUERY_CHUNK = 6       # squadre per ogni ricerca "conferenza stampa"
 # allo stesso modello sono distanziate e, se un modello e' al limite, si passa al successivo.
 GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
-# Dal 27/11/2026 il modello piu' forte e' prima di tutto per il bot quote (🔎 perche' degli avvisi): il suo tetto
-# gratuito e' 200.000 token in 24 ore (finestra mobile) e le notizie ne usano al massimo questi; oltre, passano al
-# modello successivo della lista. Stesse notizie, stessi riassunti: cambia solo il modello che li scrive.
-GROQ_NEWS_TOKEN_CAP = {"openai/gpt-oss-120b": 150000}
-# Richieste al giorno lasciate al bot quote (🔎 perche' degli avvisi, al massimo 10 per giro): le notizie usano quel
-# modello solo finche' gliene restano di piu'. Il conto delle richieste rimaste lo da' Groq a ogni risposta.
-GROQ_QUOTE_RESERVE = {"openai/gpt-oss-120b": 40}
+# Riserva per il bot quote sul modello piu' forte (🔎 perche' degli avvisi, dal 27/11 al 4/12/2026): tetto di token
+# per le notizie e richieste lasciate al bot quote. Dal 4/12/2026 il 🔎 e' spento, quindi niente riserva: le notizie
+# usano tutto. Per rimetterla: {"openai/gpt-oss-120b": 150000} e {"openai/gpt-oss-120b": 40}.
+GROQ_NEWS_TOKEN_CAP: dict = {}
+GROQ_QUOTE_RESERVE: dict = {}
 GROQ_RPD_ASSUMED = 100      # richieste al giorno di un modello finche' Groq non dice il numero vero
 GROQ_MIN_INTERVAL = 6.5     # secondi tra due richieste allo STESSO modello (10 al minuto)
 
