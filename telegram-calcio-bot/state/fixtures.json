@@ -1,33 +1,6 @@
 {
   "fixtures": [
     {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
-      "home": "US Lecce",
-      "away": "Atalanta BC",
-      "kickoff": "2026-11-30T17:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
-      "home": "Cagliari Calcio",
-      "away": "AC Milan",
-      "kickoff": "2026-11-30T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PD",
-      "league": "La Liga",
-      "flag": "🇪🇸",
-      "home": "RCD Espanyol de Barcelona",
-      "away": "Getafe CF",
-      "kickoff": "2026-11-30T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
       "competition": "PL",
       "league": "Premier League",
       "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
@@ -133,7 +106,7 @@
       "home": "Tottenham Hotspur FC",
       "away": "Fulham FC",
       "kickoff": "2026-12-03T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "BL1",
