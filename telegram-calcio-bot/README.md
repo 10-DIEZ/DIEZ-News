@@ -57,11 +57,20 @@ serve tenere niente acceso.
   quote si muovono. Hanno un limite a parte (2 ogni 3 ore per squadra) e non
   vengono scartate come doppioni delle «probabili formazioni» uscite prima:
   passano sempre.
-- **Riassunti (Groq, piano gratuito)**: ogni riassunto è una chiamata. Il bot
-  conta chiamate e token; superate le 600 chiamate nelle ultime 24 ore
-  (`GROQ_GENERAL_DAILY_BUDGET`) le notizie generali italiane escono con il
-  testo del sito al posto del riassunto e quelle estere vengono saltate, così
-  i riassunti che restano vanno a conferenze, infortuni e formazioni.
+- **Riassunti (Groq, piano gratuito)**: dal 14/12/2026 il piano gratuito dà
+  100 richieste al giorno e 10 al minuto per modello (prima 1000 e 30): con i
+  3 modelli 300 richieste al giorno, contro 550-650 notizie. Per questo le
+  notizie di un giro vanno a Groq **a gruppi**, fino a 8 in una sola
+  richiesta (`GROQ_BATCH_SIZE`): stesse notizie e stessi riassunti con circa
+  200 richieste al giorno. A ogni risposta Groq dice quante richieste restano
+  a quel modello (si ricaricano piano piano nelle 24 ore; il bot le salva in
+  `state/state.json`, `groq_rl`): sul modello più forte il bot ne lascia 40 al
+  🔎 Perché del bot quote (`GROQ_QUOTE_RESERVE`), e quando in tutto ne
+  restano meno di 15 (`GROQ_KEY_RESERVE`) le notizie generali italiane escono
+  con il testo del sito e quelle estere vengono saltate, così i riassunti che
+  restano vanno a conferenze, infortuni e formazioni. Se in una risposta una
+  notizia manca o non torna con il suo titolo, esce con la traduzione di
+  riserva. Due richieste allo stesso modello sono distanziate di 6,5 secondi.
   **Dal 27/11/2026 il modello più forte (`openai/gpt-oss-120b`, tetto
   gratuito 200.000 token in 24 ore) è prima di tutto per il 🔎 Perché del
   bot quote**: le notizie ne usano al massimo 150.000 token nelle ultime 24
@@ -361,9 +370,10 @@ Tutto in `config.py`:
 - Google News a volte blocca le ricerche per qualche giro: il bot se ne
   accorge dopo 6 ricerche fallite, salta il resto del giro e riprova al
   successivo. Le notizie dei feed diretti continuano ad arrivare.
-- Piani gratuiti: Groq (riassunti) è l'unico vicino al tetto giornaliero nei
-  giorni pieni, per questo c'è la soglia delle 600 chiamate (e il tetto delle
-  notizie sul modello forte, che lascia il resto al 🔎 del bot quote); football-data,
+- Piani gratuiti: Groq (riassunti) è l'unico vicino al tetto giornaliero
+  (dal 14/12/2026 100 richieste al giorno per modello), per questo le notizie
+  vanno a gruppi e il bot tiene il conto delle richieste rimaste (e lascia la
+  sua parte al 🔎 del bot quote); football-data,
   Telegram, cron-job.org e GitHub Actions (repository pubblico) hanno margine
   ampio; OddsPapi usa circa 200-210 chiamate al mese su 250 (vedi «Consumo»
   nella parte del bot quote).

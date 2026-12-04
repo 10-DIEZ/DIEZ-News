@@ -197,13 +197,21 @@ MATCH_SOON_HOURS = 36
 # che non entrano partono al giro successivo.
 MAX_MESSAGES_PER_RUN = 45
 
-# Riassunti Groq (piano gratuito: 1000 richieste e 200.000 token al giorno
-# per ognuno dei 3 modelli, cioe' circa 1100 riassunti al giorno in tutto).
-# Superate queste chiamate nelle ULTIME 24 ORE, le notizie GENERALI non usano
-# piu' Groq: quelle italiane escono con titolo e descrizione del sito, quelle
-# estere (che andrebbero tradotte) vengono saltate. Cosi' i riassunti che
-# restano vanno a conferenze, infortuni, formazioni e allenatore.
-GROQ_GENERAL_DAILY_BUDGET = 600
+# Riassunti Groq (piano gratuito). Dal 14/12/2026 il piano gratuito da' 100
+# richieste al giorno e 10 al minuto PER MODELLO (prima 1000 e 30): con i 3
+# modelli, 300 richieste al giorno in tutto, mentre le notizie sono 550-650.
+# Per questo il bot manda a Groq le notizie di un giro A GRUPPI, fino a
+# GROQ_BATCH_SIZE in una sola richiesta: stesse notizie e stessi riassunti
+# con circa 200 richieste al giorno. A ogni risposta Groq dice quante
+# richieste restano a quel modello (si ricaricano piano piano nelle 24 ore):
+# il bot ne tiene conto, lascia al bot quote la sua riserva sul modello piu'
+# forte (GROQ_QUOTE_RESERVE in monitor_news.py) e, quando in tutto restano
+# meno di GROQ_KEY_RESERVE richieste, le notizie GENERALI non usano piu'
+# Groq (le italiane escono con titolo e descrizione del sito, le estere si
+# saltano): cosi' conferenze, infortuni e formazioni hanno il riassunto
+# finche' si puo'.
+GROQ_BATCH_SIZE = 8
+GROQ_KEY_RESERVE = 15
 
 # Calciomercato (trattative, offerte, voci, rinnovi): escluso. Metti True per riaverlo.
 # Le parole del mercato (TRANSFER_WORDS) scartano solo le notizie GENERALI: una

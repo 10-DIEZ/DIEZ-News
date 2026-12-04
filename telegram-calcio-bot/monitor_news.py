@@ -21,7 +21,8 @@ Come funziona un giro:
    scarto delle copie della stessa notizia.
 4. INVIO: link reale, immagine e data della pagina (se la pagina dice che
    l'articolo e' vecchio, si scarta), titolo e riassunto in italiano via
-   Groq (con riserva di traduzione diretta), invio su Telegram con in fondo
+   Groq (le notizie del giro a gruppi, in poche richieste; con riserva di
+   traduzione diretta), invio su Telegram con in fondo
    l'hashtag delle squadre e quello del tipo (#Inter #Juventus · #Infortuni;
    il tipo e' scritto anche in alto, accanto al campionato). Se c'e' il
    gruppo con gli Argomenti (vedi telegram_group.py) ogni notizia va
@@ -67,7 +68,8 @@ from config import (
     GOOGLE_MAX_ITEMS,
     GOOGLE_TIMEOUT_SECONDS,
     GROQ_API_KEY,
-    GROQ_GENERAL_DAILY_BUDGET,
+    GROQ_BATCH_SIZE,
+    GROQ_KEY_RESERVE,
     HASHTAGS,
     HEALTH_GAP_MINUTES,
     HEALTH_GOOGLE_FAILED_RUNS,
@@ -117,21 +119,25 @@ ROME = ZoneInfo("Europe/Rome")
 MAX_RUN_SECONDS = 270
 PARALLEL_FETCH = 3          # ricerche/feed scaricati in parallelo
 PARALLEL_RESOLVE = 4        # link decodificati / pagine lette in parallelo
-PARALLEL_AI = 3             # riassunti Groq preparati in parallelo (con limite di frequenza)
+PARALLEL_AI = 2             # gruppi di notizie mandati a Groq in parallelo (uno si prepara mentre l'altro parte)
 HTTP_TIMEOUT = 15
 PRESS_QUERY_CHUNK = 6       # squadre per ogni ricerca "conferenza stampa"
 # (la pausa tra un invio e l'altro e' in config: SEND_DELAY_GROUP/PRIVATE_SECONDS)
 
-# Groq: modelli provati in ordine. Piano gratuito: 30 richieste/minuto e
-# 8000 token/minuto PER MODELLO, quindi le chiamate vengono distanziate e,
-# se un modello e' al limite, si passa al successivo.
+# Groq: modelli provati in ordine. Piano gratuito (dal 14/12/2026): 10 richieste al minuto e 100 al giorno PER
+# MODELLO, 8000 token al minuto; le notizie di un giro vanno a gruppi (GROQ_BATCH_SIZE in config), le richieste
+# allo stesso modello sono distanziate e, se un modello e' al limite, si passa al successivo.
 GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
 GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 # Dal 27/11/2026 il modello piu' forte e' prima di tutto per il bot quote (🔎 perche' degli avvisi): il suo tetto
 # gratuito e' 200.000 token in 24 ore (finestra mobile) e le notizie ne usano al massimo questi; oltre, passano al
 # modello successivo della lista. Stesse notizie, stessi riassunti: cambia solo il modello che li scrive.
 GROQ_NEWS_TOKEN_CAP = {"openai/gpt-oss-120b": 150000}
-GROQ_MIN_INTERVAL = 3.0
+# Richieste al giorno lasciate al bot quote (🔎 perche' degli avvisi, al massimo 10 per giro): le notizie usano quel
+# modello solo finche' gliene restano di piu'. Il conto delle richieste rimaste lo da' Groq a ogni risposta.
+GROQ_QUOTE_RESERVE = {"openai/gpt-oss-120b": 40}
+GROQ_RPD_ASSUMED = 100      # richieste al giorno di un modello finche' Groq non dice il numero vero
+GROQ_MIN_INTERVAL = 6.5     # secondi tra due richieste allo STESSO modello (10 al minuto)
 
 PRIORITY = {"official": 0, "press": 0, "key": 1, "general": 2}
 CLASSES = ("official", "press", "key", "general")
@@ -974,10 +980,12 @@ def fetch_article_meta(url: str) -> dict:
         return dict(EMPTY_META)
 
 
-_groq_lock = threading.Lock()
+_groq_lock = threading.RLock()
 _stats_lock = threading.Lock()
-_groq_next = [0.0]
+_groq_next: dict = {}       # modello -> prima ora utile per la prossima richiesta
 _groq_cooldown: dict = {}
+_groq_rl: dict = {}         # modello -> {"lim", "rem", "at"}: richieste al giorno e rimaste, lette da Groq
+_groq_inflight = Counter()  # richieste partite e non ancora tornate, per modello (i gruppi vanno in parallelo)
 _tok_24h: dict = {}         # token Groq usati dalle notizie nelle ultime 24 ore, per modello (a inizio giro)
 _TITLE_RE = re.compile(r"\**\s*TITOLO\s*\**\s*:\s*\**\s*(.+)", re.IGNORECASE)
 _SUMMARY_RE = re.compile(r"\**\s*RIASSUNTO\s*\**\s*:\s*\**\s*(.+)", re.IGNORECASE | re.DOTALL)
@@ -989,12 +997,61 @@ _REFUSAL_RE = re.compile(
     r"\bsorry\b|\bcannot\b|can't|non ho (?:accesso|informazioni)|fornisci|fornire", re.IGNORECASE)
 
 
-def _groq_wait_turn():
+def _groq_wait_turn(model: str) -> None:
+    """Aspetta che il modello si possa richiamare (GROQ_MIN_INTERVAL secondi dalla richiesta prima)."""
+    while True:
+        with _groq_lock:
+            wait = _groq_next.get(model, 0.0) - time.time()
+            if wait <= 0:
+                _groq_next[model] = time.time() + GROQ_MIN_INTERVAL
+                return
+        time.sleep(wait)
+
+
+def _groq_rl_update(model: str, headers) -> None:
+    """Richieste al giorno del modello e quante ne restano: Groq le scrive in ogni risposta."""
+    try:
+        lim = int(float(headers.get("x-ratelimit-limit-requests", "")))
+        rem = int(float(headers.get("x-ratelimit-remaining-requests", "")))
+    except (AttributeError, TypeError, ValueError):
+        return
+    if lim > 0:
+        with _groq_lock:
+            _groq_rl[model] = {"lim": lim, "rem": max(min(rem, lim), 0), "at": int(time.time())}
+
+
+def groq_available(model: str, now_ts: float | None = None) -> float:
+    """
+    Richieste che le notizie possono ancora fare con questo modello: quelle
+    rimaste secondo Groq, piu' la ricarica dal momento della lettura (il tetto
+    giornaliero si ricarica un po' alla volta), meno la riserva del bot quote.
+    """
+    now_ts = now_ts or time.time()
     with _groq_lock:
-        wait = _groq_next[0] - time.time()
-        if wait > 0:
-            time.sleep(wait)
-        _groq_next[0] = time.time() + GROQ_MIN_INTERVAL
+        rl = _groq_rl.get(model)
+        inflight = _groq_inflight[model]
+    if rl:
+        lim = rl["lim"]
+        rem = min(lim, rl["rem"] + max(now_ts - rl["at"], 0) * lim / 86400.0)
+    else:
+        rem = GROQ_RPD_ASSUMED
+    return rem - inflight - GROQ_QUOTE_RESERVE.get(model, 0)
+
+
+def groq_usable(model: str, stats: Counter, now_ts: float | None = None) -> bool:
+    now_ts = now_ts or time.time()
+    if _groq_cooldown.get(model, 0) > now_ts:
+        return False
+    cap = GROQ_NEWS_TOKEN_CAP.get(model)
+    if cap and _tok_24h.get(model, 0) + stats["tok:" + model] >= cap:
+        return False                # il resto di questo modello e' per il bot quote
+    return groq_available(model, now_ts) >= 1
+
+
+def groq_total_available(stats: Counter) -> float:
+    """Richieste che le notizie possono ancora fare, su tutti i modelli."""
+    now_ts = time.time()
+    return sum(max(groq_available(m, now_ts), 0) for m in GROQ_MODELS if groq_usable(m, stats, now_ts))
 
 
 def _model_params(model: str) -> dict:
@@ -1005,28 +1062,104 @@ def _model_params(model: str) -> dict:
     return {}
 
 
-def summarize_with_ai(title: str, description: str, source_lang: str, stats: Counter):
-    """Titolo in italiano + breve riassunto naturale, via Groq (gratuito). None se non riesce."""
-    if not GROQ_API_KEY:
-        return None
-    prompt = (
-        f"Lingua originale: {source_lang}\n"
-        f"Titolo originale: {title}\n"
-        f"Descrizione originale: {description or '(assente)'}\n\n"
-        "Rispondi SOLO in questo formato, in italiano fluente e naturale:\n"
-        "TITOLO: <titolo in italiano, una riga>\n"
-        "RIASSUNTO: <2-3 frasi che raccontano la notizia come farebbe un canale sportivo>\n\n"
-        "Regole: usa solo i fatti presenti nel titolo e nella descrizione, non inventare nulla. "
-        "Se la descrizione e' assente, scrivi un riassunto di una sola frase basato sul titolo. "
-        "Non scrivere mai che il testo manca o che non puoi rispondere."
-    )
-    for model in GROQ_MODELS:
-        if _groq_cooldown.get(model, 0) > time.time():
+# Numero di una notizia nella risposta, a inizio riga: "[2]" (quello chiesto), ma anche "**2.**", "2)" o
+# "Notizia 2:" se poi la riga finisce o comincia il TITOLO (cosi' "1. FC Köln ..." in un riassunto non conta)
+_ITEM_RE = re.compile(r"^[ \t]*[*#]*[ \t]*(?:\[[ \t]*(\d{1,2})[ \t]*\]|(?:notizia[ \t]*)?(\d{1,2})[.):])"
+                      r"[ \t]*[*:]*(?=[ \t]*(?:$|\**[ \t]*TITOLO))", re.MULTILINE | re.IGNORECASE)
+_NAME_RE = re.compile(r"(?<![\w'’])[A-ZÀ-Þ][\w'’.-]{3,}")
+DESCRIPTION_MAX_CHARS = 600     # descrizione mandata a Groq per ogni notizia
+
+
+def _batch_prompt(items: list) -> str:
+    """Richiesta per un gruppo di notizie: [(titolo, descrizione, lingua), ...]."""
+    lines = [f"Qui sotto ci sono {len(items)} notizie di calcio, numerate. Per OGNUNA scrivi titolo e riassunto in "
+             "italiano fluente e naturale. Ogni notizia e' indipendente: usa solo i fatti di quella notizia, senza "
+             "mescolarla con le altre.", ""]
+    for n, (title, description, lang) in enumerate(items, 1):
+        description = (description or "").strip()
+        if len(description) > DESCRIPTION_MAX_CHARS:
+            description = description[:DESCRIPTION_MAX_CHARS].rsplit(" ", 1)[0] + "…"
+        lines += [f"[{n}] (lingua originale: {lang})", f"Titolo originale: {title}",
+                  f"Descrizione originale: {description or '(assente)'}", ""]
+    lines.append("Rispondi SOLO in questo formato, una notizia dopo l'altra, ognuna con il suo numero tra parentesi "
+                 "quadre:")
+    for n in range(1, min(len(items), 2) + 1):
+        lines += [f"[{n}]", "TITOLO: <titolo in italiano, una riga>",
+                  "RIASSUNTO: <2-3 frasi che raccontano la notizia come farebbe un canale sportivo>"]
+    lines += ["", "Regole: usa solo i fatti presenti nel titolo e nella descrizione di quella notizia, non inventare "
+              "nulla. Se la descrizione e' assente, scrivi un riassunto di una sola frase basato sul titolo. Non "
+              "scrivere mai che il testo manca o che non puoi rispondere."]
+    return "\n".join(lines)
+
+
+def _same_story(original: str, written: str) -> bool:
+    """
+    Il testo scritto dall'IA parla della stessa notizia? Almeno un nome del
+    titolo originale (squadra, giocatore, allenatore) deve esserci. Serve a
+    scartare le risposte in cui due notizie di un gruppo si sono scambiate.
+    Titoli senza nomi in lettere latine (es. cinesi): niente controllo.
+    """
+    names = {w.strip("'’.-").lower() for w in _NAME_RE.findall(original)}
+    names = {n for n in names if len(n) >= 4}
+    if not names:
+        return True
+    low = written.lower()
+    return any((n[:5] if len(n) >= 5 else n) in low for n in names)
+
+
+def _parse_batch(content: str, items: list) -> dict:
+    """{indice: {"title", "summary"}} per le notizie del gruppo scritte nel formato giusto."""
+    content = _THINK_RE.sub("", content or "")
+    marks = list(_ITEM_RE.finditer(content))
+    blocks = {}
+    for k, mk in enumerate(marks):
+        end = marks[k + 1].start() if k + 1 < len(marks) else len(content)
+        blocks.setdefault(int(mk.group(1) or mk.group(2)), content[mk.end():end])
+    if not blocks and len(items) == 1:
+        blocks = {1: content}               # una sola notizia scritta senza il numero
+    results = {}
+    for n, block in blocks.items():
+        i = n - 1
+        if not 0 <= i < len(items):
             continue
-        cap = GROQ_NEWS_TOKEN_CAP.get(model)
-        if cap and _tok_24h.get(model, 0) + stats["tok:" + model] >= cap:
-            continue                # il resto di questo modello e' per il bot quote: si usa il successivo
-        _groq_wait_turn()
+        title_match = _TITLE_RE.search(block)
+        if not title_match:
+            continue
+        title = title_match.group(1).strip().strip("*").strip()
+        summary_match = _SUMMARY_RE.search(block)
+        summary = summary_match.group(1).strip().strip("*").strip() if summary_match else ""
+        if not title or _REFUSAL_RE.search(title):
+            continue
+        if _REFUSAL_RE.search(summary):
+            summary = ""
+        if not _same_story(items[i][0], f"{title} {summary}"):
+            print(f"[WARN] Groq: la notizia [{n}] non corrisponde al titolo originale ({title[:70]}), scartata")
+            continue
+        results[i] = {"title": title[:250], "summary": summary[:700]}
+    return results
+
+
+def summarize_batch(items: list, stats: Counter) -> dict:
+    """
+    Titolo in italiano + breve riassunto naturale per un GRUPPO di notizie
+    [(titolo, descrizione, lingua), ...] con una sola richiesta a Groq
+    (gratuito). Ritorna {indice: {"title", "summary"}} per quelle riuscite
+    ({} se nessun modello risponde); le altre usano la traduzione di riserva.
+    """
+    if not GROQ_API_KEY or not items:
+        return {}
+    prompt = _batch_prompt(items)
+    tried = []
+    while True:
+        model = next((m for m in GROQ_MODELS if m not in tried and groq_usable(m, stats)), None)
+        if not model:
+            return {}
+        tried.append(model)
+        _groq_wait_turn(model)
+        with _groq_lock:                # ricontrollo dopo l'attesa e prenoto la richiesta (gruppi in parallelo)
+            if not groq_usable(model, stats):
+                continue
+            _groq_inflight[model] += 1
         try:
             resp = requests.post(
                 GROQ_ENDPOINT,
@@ -1038,14 +1171,18 @@ def summarize_with_ai(title: str, description: str, source_lang: str, stats: Cou
                         {"role": "user", "content": prompt},
                     ],
                     "temperature": 0.4,
-                    "max_completion_tokens": 800,
+                    "max_completion_tokens": 500 + 300 * len(items),
                     **_model_params(model),
                 },
-                timeout=30,
+                timeout=45,
             )
         except requests.RequestException as e:
             print(f"[WARN] chiamata Groq ({model}) fallita: {e}")
             continue
+        finally:
+            with _groq_lock:
+                _groq_inflight[model] -= 1
+        _groq_rl_update(model, resp.headers)
         with _stats_lock:
             stats["groq_calls"] += 1
         if resp.status_code == 429:
@@ -1074,23 +1211,24 @@ def summarize_with_ai(title: str, description: str, source_lang: str, stats: Cou
         if isinstance(used, int):
             with _stats_lock:
                 stats["tok:" + model] += used     # consumo del giorno: tetto gratuito 200.000 per modello
-        content = _THINK_RE.sub("", choice.get("message", {}).get("content") or "")
-        title_match = _TITLE_RE.search(content)
-        summary_match = _SUMMARY_RE.search(content)
-        if not title_match:
-            snippet = content[:150].replace("\n", " ") or "(vuota)"
+        content = choice.get("message", {}).get("content") or ""
+        results = _parse_batch(content, items)
+        if not results:
+            snippet = _THINK_RE.sub("", content)[:150].replace("\n", " ") or "(vuota)"
             print(f"[WARN] Groq ({model}): risposta senza il formato atteso "
-                  f"(finish_reason={choice.get('finish_reason')}, testo: {snippet})")
+                  f"(finish_reason={choice.get('finish_reason')}, testo: {snippet}), provo il modello successivo")
             continue
-        ai_title = title_match.group(1).strip().strip("*").strip()
-        ai_summary = summary_match.group(1).strip().strip("*").strip() if summary_match else ""
-        if not ai_title or _REFUSAL_RE.search(ai_title):
-            print(f"[WARN] Groq ({model}): titolo non valido ({ai_title[:80]}), provo il modello successivo")
-            continue
-        if _REFUSAL_RE.search(ai_summary):
-            ai_summary = ""
-        return {"title": ai_title[:250], "summary": ai_summary[:700]}
-    return None
+        if len(results) < len(items):
+            print(f"[WARN] Groq ({model}): riassunte {len(results)} notizie su {len(items)}, "
+                  "le altre con la traduzione di riserva")
+        with _stats_lock:
+            stats["groq_items"] += len(results)
+        return results
+
+
+def summarize_with_ai(title: str, description: str, source_lang: str, stats: Counter):
+    """Una sola notizia (un gruppo da 1): {"title", "summary"} o None."""
+    return summarize_batch([(title, description, source_lang)], stats).get(0)
 
 
 _MYMEMORY_LANG_MAP = {"en": "en-GB", "es": "es-ES", "de": "de-DE", "fr": "fr-FR", "it": "it-IT"}
@@ -1189,6 +1327,11 @@ def prune_state(state: dict, now: datetime, today: str) -> None:
         toks = {str(hour): {m: n for m, n in today_tok.items() if isinstance(n, int)}}
     state["groq_tok_hours"] = {h: v for h, v in toks.items()
                                if str(h).isdigit() and hour - int(h) < 24 and isinstance(v, dict)}
+    # richieste al giorno rimaste per modello, come le ha dette Groq all'ultima risposta (si ricaricano col tempo)
+    _groq_rl.clear()
+    for model, rl in (state.get("groq_rl") or {}).items():
+        if isinstance(rl, dict) and all(isinstance(rl.get(k), int) for k in ("lim", "rem", "at")) and rl["lim"] > 0:
+            _groq_rl[model] = rl
     _tok_24h.clear()
     for bucket in state["groq_tok_hours"].values():
         for model, n in bucket.items():
@@ -1451,38 +1594,45 @@ def run():
                 else:
                     stats["esclusi"] += 1
 
-    # ---------------- 4b. Titolo e riassunto in italiano (Groq) ----------------
-    # I riassunti si preparano in parallelo e ogni notizia parte appena e'
-    # pronta (sempre in ordine cronologico): nel gruppo Telegram accetta un
-    # messaggio ogni ~3 secondi, cosi' quell'attesa non si somma a quella di Groq.
-    groq_before = sum(state["groq_hours"].values())     # chiamate delle ultime 24 ore
-
-    def prepare(c):
+    # ---------------- 4b. Titolo e riassunto in italiano (Groq, a gruppi) ----------------
+    # Le notizie del giro, in ordine cronologico, vanno a Groq a gruppi di
+    # GROQ_BATCH_SIZE: una richiesta per gruppo (il piano gratuito conta le
+    # richieste). Mentre un gruppo parte su Telegram (un messaggio ogni ~3
+    # secondi) il successivo si prepara, cosi' le due attese non si sommano.
+    def prepare(chunk):
         if not budget_ok(margin=60):
-            return c, "tempo"
-        meta = c["meta"]
-        use_ai = bool(GROQ_API_KEY)
-        # Tetto gratuito di Groq: superata la soglia nelle ultime 24 ore, le notizie
+            return [(c, "tempo") for c in chunk]
+        out, ai_items = [], []
+        # Tetto gratuito di Groq: quando restano poche richieste, le notizie
         # generali lasciano i riassunti a conferenze, infortuni e formazioni.
-        if use_ai and c["category"] == "general" and \
-                groq_before + stats["groq_calls"] >= GROQ_GENERAL_DAILY_BUDGET:
-            if c["lang"] != "it":
-                return c, "tetto"       # estera: senza Groq non si traduce bene, si salta
-            use_ai = False
-            with _stats_lock:
-                stats["senza_groq"] += 1
-        ai = summarize_with_ai(c["title"], meta.get("description", ""), c["lang"], stats) if use_ai else None
-        if ai:
-            c["it_title"], c["summary"] = ai["title"], ai["summary"]
-        else:
+        avail = groq_total_available(stats) if GROQ_API_KEY else 0
+        for c in chunk:
+            use_ai = avail >= 1 and (c["category"] != "general" or avail > GROQ_KEY_RESERVE)
+            if GROQ_API_KEY and not use_ai and c["category"] == "general":
+                if c["lang"] != "it":
+                    out.append((c, "tetto"))    # estera: senza Groq non si traduce bene, si salta
+                    continue
+                with _stats_lock:
+                    stats["senza_groq"] += 1
             if use_ai:
+                ai_items.append(c)
+            out.append((c, "ok"))
+        done = summarize_batch([(c["title"], c["meta"].get("description", ""), c["lang"]) for c in ai_items],
+                               stats) if ai_items else {}
+        for i, c in enumerate(ai_items):
+            if i in done:
+                c["it_title"], c["summary"] = done[i]["title"], done[i]["summary"]
+            else:
                 with _stats_lock:
                     stats["groq_falliti"] += 1
-            c["it_title"] = translate_to_italian(c["title"], c["lang"])
-            c["summary"] = ""
-            if meta.get("description") and c["lang"] != "it":
-                meta["description"] = translate_to_italian(meta["description"], c["lang"])
-        return c, "ok"
+        for c, status in out:
+            if status == "ok" and "it_title" not in c:
+                meta = c["meta"]
+                c["it_title"] = translate_to_italian(c["title"], c["lang"])
+                c["summary"] = ""
+                if meta.get("description") and c["lang"] != "it":
+                    meta["description"] = translate_to_italian(meta["description"], c["lang"])
+        return out
 
     # ---------------- 5. Invio ----------------
     def deliver(c):
@@ -1534,15 +1684,17 @@ def run():
         time.sleep(dest.send_delay)
 
     ready.sort(key=lambda c: (c["published"] or now))   # invio in ordine cronologico
+    chunks = [ready[i:i + GROQ_BATCH_SIZE] for i in range(0, len(ready), GROQ_BATCH_SIZE)]
     with ThreadPoolExecutor(max_workers=PARALLEL_AI) as pool:
-        for c, status in pool.map(prepare, ready):
-            if status == "ok":
-                deliver(c)
-            elif status == "tetto":
-                mark_seen(c["link"], c["url"])
-                stats["saltate_tetto"] += 1
-            else:
-                stats["rimandati"] += 1
+        for prepared in pool.map(prepare, chunks):
+            for c, status in prepared:
+                if status == "ok":
+                    deliver(c)
+                elif status == "tetto":
+                    mark_seen(c["link"], c["url"])
+                    stats["saltate_tetto"] += 1
+                else:
+                    stats["rimandati"] += 1
 
     # ---------------- 6. Contatori del giorno e controlli di salute ----------------
     def add(key: str, amount: int) -> None:
@@ -1565,6 +1717,7 @@ def run():
     add("g_fail", stats["google_failed"])
     add("g_blocked", stats["google_blocked"])
     add("groq_calls", stats["groq_calls"])
+    add("groq_items", stats["groq_items"])
     add("groq_429", stats["groq_429"])
     add("groq_failures", stats["groq_falliti"])
     add("no_ai", stats["senza_groq"])
@@ -1579,6 +1732,7 @@ def run():
             bucket[model] = bucket.get(model, 0) + value
     day_stats.setdefault("sent", 0)
     day_stats.setdefault("groq_failures", 0)
+    state["groq_rl"] = dict(_groq_rl)
 
     if stats["google_queries"]:
         all_failed = stats["google_failed"] >= stats["google_queries"]
@@ -1612,8 +1766,11 @@ def run():
     print(
         f"Oggi finora: formazioni ufficiali {day_stats.get('sent_official', 0)}, conferenze "
         f"{day_stats.get('sent_press', 0)}, infortuni/formazioni/allenatore {day_stats.get('sent_key', 0)}, "
-        f"generali {day_stats.get('sent_general', 0)} · Groq: {sum(state['groq_hours'].values())} chiamate "
-        f"nelle ultime 24 ore (tetto per le generali {GROQ_GENERAL_DAILY_BUDGET}), token di oggi per modello "
+        f"generali {day_stats.get('sent_general', 0)} · Groq: {day_stats.get('groq_calls', 0)} richieste oggi "
+        f"per {day_stats.get('groq_items', 0)} notizie riassunte ({sum(state['groq_hours'].values())} nelle ultime "
+        f"24 ore), richieste che le notizie possono ancora fare per modello "
+        f"{ {m.split('/')[-1]: int(max(groq_available(m), 0)) for m in GROQ_MODELS} } "
+        f"(riserva bot quote {GROQ_QUOTE_RESERVE}), token di oggi per modello "
         f"{day_stats.get('tok', {})}, nelle 24 ore prima di questo giro {dict(_tok_24h)} (tetto notizie "
         f"{GROQ_NEWS_TOKEN_CAP}) · Google: {day_stats.get('g_fail', 0)} ricerche fallite su "
         f"{day_stats.get('g_q', 0)}"
