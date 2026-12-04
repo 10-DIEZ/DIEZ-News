@@ -6,12 +6,13 @@ name: Prova bot quote
 #   apertura  = aggiorna subito l'elenco delle partite
 #   riepilogo = riepilogo subito delle partite di domani (quello automatico delle 19 e' spento)
 #   esempio   = prova grafica nel gruppo con quote vere: legenda, tre avvisi di 40 minuti prima (calo che tiene,
-#               tornato indietro, solo gol), un esempio degli ultimi minuti e la riga «Non controllate»;
+#               tornato indietro, solo gol), un ✅ niente da segnalare, un esempio degli ultimi minuti e la riga
+#               «Non controllate»;
 #               con "partita" = tutto anche apertura delle coppe e riepiloghi
 #   altribook = prova di The Odds API (altri book): quali book e mercati rispondono sui 5 campionati, nel
 #               registro (circa 16 crediti dei 500 del mese, nessuna chiamata OddsPapi)
-#   perche    = prova del 🔎 perche': l'avviso come sarebbe adesso, con le quote dell'ultima lettura del bot e il
-#               motivo scritto da Groq (nessuna chiamata OddsPapi): con "partita" = una squadra, la sua prossima
+#   perche    = prova dell'avviso: come sarebbe adesso, con le quote dell'ultima lettura del bot (nessuna chiamata
+#               OddsPapi; con il 🔎 acceso anche il motivo scritto da Groq): con "partita" = una squadra, la sua prossima
 #               partita; vuoto o una competizione = le 3 partite piu' mosse dei prossimi 3 giorni
 #   rivedi    = rilegge le partite gia' giocate (ultimi 8 giorni) come 40 minuti prima, con le regole di adesso:
 #               "partita" vuoto = conto forti/medi/rumore della settimana e le 3 piu' forti nel gruppo;
@@ -24,7 +25,7 @@ on:
   workflow_dispatch:
     inputs:
       modo:
-        description: "test = prova completa · ora = controllo subito · apertura = elenco partite · riepilogo = riepilogo di domani · rivedi = partite gia' giocate · esempio = prova grafica nel gruppo · perche = prova del 🔎 perché"
+        description: "test = prova completa · ora = controllo subito · apertura = elenco partite · riepilogo = riepilogo di domani · rivedi = partite gia' giocate · esempio = prova grafica nel gruppo · perche = prova dell'avviso di adesso"
         required: true
         default: test
         type: choice

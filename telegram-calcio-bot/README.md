@@ -289,8 +289,8 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   partita della squadra scritta in «partita» o, se vuoto, per le 3 partite più
   mosse dei prossimi 3 giorni; esempio = prova grafica nel
   gruppo con quote vere, la legenda, tre avvisi (un calo che tiene, uno
-  tornato indietro e uno solo sui gol), un esempio degli ultimi minuti e la
-  riga «Non controllate»; con «partita» = tutto anche apertura
+  tornato indietro e uno solo sui gol), un ✅ niente da segnalare, un esempio degli
+  ultimi minuti e la riga «Non controllate»; con «partita» = tutto anche apertura
   delle coppe e riepiloghi). «partita» vale anche per test,
   ora e riepilogo, e accetta una competizione: SA, PL, PD, BL1, FL1, CL, EL,
   ECL o «coppe» (con rivedi fa il conto di quella competizione).

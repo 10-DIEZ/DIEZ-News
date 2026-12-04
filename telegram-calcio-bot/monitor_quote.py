@@ -345,6 +345,7 @@ RIVEDI_DAYS = 8                 # "rivedi": partite giocate negli ultimi 8 giorn
 RIVEDI_BUDGET_SECONDS = 480     # "rivedi" di tutta la settimana: al massimo 8 minuti di letture
 RIVEDI_TOP = 3                  # ...e nel gruppo le 3 partite piu' forti
 ESEMPIO_READS = 16              # "esempio": per l'esempio degli ultimi minuti guarda fino a 16 partite giocate
+ESEMPIO_CALMI = 8               # "esempio": fino a 8 partite senza avviso nell'esempio di ✅ niente da segnalare
 LAST_REVIEW_MINUTES = 8         # prove sulle partite giocate: gli "ultimi minuti" sono le quote di 8 minuti prima
 MUTO = False                    # --muto (solo prove a mano): i messaggi vanno nel registro, non nel gruppo
 
@@ -4830,7 +4831,8 @@ def do_rivedi(st: dict, topic: QuoteTopic, query: str = "") -> None:
 def do_esempio(st: dict, topic: QuoteTopic, query: str = "") -> None:
     """Prova grafica nel gruppo, con quote vere e nessuna chiamata (solo storico): la legenda e tre avvisi di partite
     gia' giocate, rilette 40 minuti prima: un calo che ha tenuto, uno tornato indietro (↩️) e uno solo sui gol; poi
-    un esempio degli ULTIMI MINUTI (il movimento piu' forte tra 40 e 8 minuti prima trovato in quelle partite, o un
+    un esempio di ✅ NIENTE DA SEGNALARE con le partite lette senza avviso (orari diversi messi insieme), un esempio
+    degli ULTIMI MINUTI (il movimento piu' forte tra 40 e 8 minuti prima trovato in quelle partite, o un
     ribaltone), un ribaltone FINTO se non ce n'e' uno vero, e la riga «Non controllate».
     Con query "tutto" anche l'apertura delle coppe, un riepilogo con l'andamento e il riepilogo di una coppa."""
     ensure_markets(st)
@@ -4842,7 +4844,8 @@ def do_esempio(st: dict, topic: QuoteTopic, query: str = "") -> None:
         topic.send(text)
         time.sleep(SEND_DELAY_GROUP_SECONDS)
     send("🧪 <b>Prova grafica del bot quote</b>: qui sotto " + ("un esempio di ogni messaggio" if full else
-         "la legenda, tre avvisi di 40 minuti prima e un esempio degli ultimi minuti") + ", con quote vere di "
+         "la legenda, tre avvisi di 40 minuti prima" + (", un ✅ niente da segnalare" if NIENTE_DA_SEGNALARE else "")
+         + " e un esempio degli ultimi minuti") + ", con quote vere di "
          "partite già giocate. Sono solo esempi, non segnali.")
     if not MUTO:
         send_legend(st, topic, force=True)
@@ -4858,7 +4861,8 @@ def do_esempio(st: dict, topic: QuoteTopic, query: str = "") -> None:
     rows, reads, start = [], [], time.monotonic()
     found, last = {}, None              # last: (ribaltone?, forza dell'ultimo tratto, dati) del caso migliore
     for m in played:
-        enough = len(found) == 3 and (not full or len(rows) >= 10)
+        calm_n = sum(1 for r in reads if r[2]["b"] and not r[2]["shown"] and r[2]["sigs"])   # ✅ con qualcosa mosso
+        enough = len(found) == 3 and (not full or len(rows) >= 10) and (not NIENTE_DA_SEGNALARE or calm_n >= 3)
         if time.monotonic() - start > RIVEDI_BUDGET_SECONDS or \
                 (enough and (len(reads) >= ESEMPIO_READS or (last and last[1] >= FORZA_FORTE))):
             break
@@ -4906,6 +4910,13 @@ def do_esempio(st: dict, topic: QuoteTopic, query: str = "") -> None:
                                prefix=f"🧪 <b>ESEMPIO di avviso {kind}</b> · "))
             send_news(st, topic, m, names, reply_to=topic.last_id, record=False,
                       prefix="🧪 <b>ESEMPIO</b> (le notizie di adesso delle due squadre) · ")
+    calm = sorted([(m, names, an) for m, names, an, R in reads if an["b"] and not an["shown"]],
+                  key=lambda c: (-c[2]["forza"], c[0]["ko"]))[:ESEMPIO_CALMI]
+    if NIENTE_DA_SEGNALARE and calm:            # le partite senza avviso, come nel ✅ dopo gli avvisi di un orario
+        first = min(c[0]["ko"] for c in calm)
+        for text in calm_messages(first, [[an["forza"], calm_row(m, names, an, FORZA_MIN_AVVISO, first)]
+                                          for m, names, an in calm], False):
+            send("🧪 <b>ESEMPIO</b> (partite già giocate senza avviso, orari diversi messi insieme)\n" + text)
     if last:
         m, names, anl, an2, R2, prev, flip = last[2]
         real = bool(flip) or an2["forza"] >= FORZA_FORTE
