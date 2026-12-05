@@ -4710,6 +4710,93 @@ def do_finestre(st: dict, topic: QuoteTopic) -> None:
                + "\n<b>Totale avvisi</b> · " + " · ".join(tot))
 
 
+def do_anticipo(st: dict, topic: QuoteTopic, minutes: int) -> None:
+    """Prova (storico gratis delle partite finite, nessuna chiamata delle 250): cosa cambia se il controllo prima
+    della partita si fa 'minutes' minuti prima del primo fischio dell'orario invece di RIDOSSO_MINUTES. Per ogni
+    partita giocata degli ultimi RIVEDI_DAYS giorni, su Pinnacle: quanto si muove l'1X2 (punti di probabilita' senza
+    margine, il segno che si muove di piu') da 60 a 'minutes', da 'minutes' a RIDOSSO_MINUTES e da RIDOSSO_MINUTES a
+    10 minuti dal fischio; se cambiano la linea asiatica e la linea gol; forza e avviso con le due letture (solo
+    Pinnacle, come il bot sotto il 7). Il riassunto va nel gruppo (o nel registro con «muto»)."""
+    ensure_markets(st)
+    learn_teams(st)
+    everything = finished_matches(st)
+    P, near, late = LIVE_BOOK, max(minutes, RIDOSSO_MINUTES), min(minutes, RIDOSSO_MINUTES)
+    marks = (60, near, late, 10)
+    print(f"Anticipo: {len(everything)} partite giocate, controllo a {minutes} invece che a {RIDOSSO_MINUTES} minuti")
+    rows, start = [], time.monotonic()
+    for m in everything:
+        if time.monotonic() - start > RIVEDI_BUDGET_SECONDS:
+            print("Anticipo: tempo finito, mi fermo qui")
+            break
+        names = team_names(m)
+        _, t40 = sim_reads(m, everything)
+        first = t40 + timedelta(minutes=RIDOSSO_MINUTES)              # primo fischio del suo orario
+        try:
+            R = read_history(st, m["fid"], apertura_time(m["ko"], m["code"]), at=t40, force=True)
+        except QuotaExhausted:
+            raise
+        except Exception as e:      # noqa: BLE001
+            print(f"  {names['home']} - {names['away']}: storico non letto ({e})")
+            continue
+        if P not in R["bh"] or P not in R["base"]:
+            continue
+        Rp = dict(R, bh={P: R["bh"][P]}, base={P: R["base"][P]}, now={k: v for k, v in R["now"].items() if k == P})
+        anB = analyze(Rp, m["ko"])
+        anA = analyze(at_time(Rp, first - timedelta(minutes=minutes)), m["ko"])
+        snaps = [R["bh"][P].snapshot(first - timedelta(minutes=k)) for k in marks]
+        probs = [novig(x["x"]) if x.get("x") else None for x in snaps]
+        moves = [max(abs(a - b) for a, b in zip(probs[i], probs[i + 1])) * 100 if probs[i] and probs[i + 1] else None
+                 for i in range(3)]
+        ah = [(x.get("ah") or [None])[0] for x in snaps]
+        ou = [(x.get("ou") or [None])[0] for x in snaps]
+        floor = alert_floor(m, everything)
+        rows.append({"m": m, "names": names, "fA": anA["forza"], "fB": anB["forza"], "aA": anA["forza"] >= floor,
+                     "aB": anB["forza"] >= floor, "moves": moves,
+                     "ah": ah[1] is not None and ah[2] is not None and abs(ah[1] - ah[2]) > 1e-9,
+                     "ou": ou[1] is not None and ou[2] is not None and abs(ou[1] - ou[2]) > 1e-9})
+        print(f"  {names['home']} - {names['away']} ({when_text(m['ko'])}): forza a {minutes}' {anA['forza']} · a "
+              f"{RIDOSSO_MINUTES}' {anB['forza']} | 1X2 " + " → ".join(
+                  "/".join(f"{v * 100:.0f}" for v in p) if p else "-" for p in probs)
+              + " | punti " + " · ".join("-" if v is None else f"{v:.1f}" for v in moves)
+              + f" | AH {ah} | gol {ou}")
+    if not rows:
+        topic.send("🧪 Anticipo: storico delle quote non letto (riprova tra poco).")
+        return
+
+    def num(v: float) -> str:
+        return f"{v:.1f}".replace(".", ",")
+
+    def pair(r: dict) -> str:
+        return f"{esc(r['names']['home'])}-{esc(r['names']['away'])}"
+
+    def stats(i: int) -> str:
+        v = sorted(r["moves"][i] for r in rows if r["moves"][i] is not None)
+        if not v:
+            return "-"
+        return (f"mediana {num(v[len(v) // 2])} · ferme {sum(1 for x in v if x < 0.05)} · da 1 punto "
+                f"{sum(1 for x in v if x >= 1)} · da 2 punti {sum(1 for x in v if x >= 2)} · massimo {num(v[-1])}")
+    diff = [r for r in rows if r["aA"] != r["aB"]]
+    fdiff = [r for r in rows if r["fA"] != r["fB"]]
+    days = sorted(r["m"]["ko"] for r in rows)
+    lines = [f"🧪 <b>Anticipo</b>: controllo a {minutes} invece che a {RIDOSSO_MINUTES} minuti dal fischio · "
+             f"{len(rows)} partite giocate, da {day_text(days[0])} a {day_text(days[-1])}, Pinnacle",
+             "<b>Quanto si muove l'1X2</b> (punti di probabilità senza margine, il segno che si muove di più):",
+             f"• da 60 a {near} minuti prima: {stats(0)}",
+             f"• da {near} a {late}: {stats(1)}",
+             f"• da {late} a 10: {stats(2)}",
+             f"Tra {near} e {late} minuti cambia la linea asiatica in {sum(1 for r in rows if r['ah'])} partite, "
+             f"la linea gol in {sum(1 for r in rows if r['ou'])}",
+             f"<b>Avvisi</b> (da {FORZA_MIN_AVVISO}/10): a {RIDOSSO_MINUTES} minuti "
+             f"{sum(1 for r in rows if r['aB'])}, a {minutes} minuti {sum(1 for r in rows if r['aA'])}"
+             + ("; diversi: " + ", ".join(f"{pair(r)} {r['fA']}/10 a {minutes}' e "
+                                          f"{r['fB']}/10 a {RIDOSSO_MINUTES}'" for r in diff) if diff else
+                "; sempre gli stessi"),
+             f"<b>Forza diversa</b> in {len(fdiff)} partite" + (": " + ", ".join(
+                 f"{pair(r)} {r['fA']} → {r['fB']}" for r in fdiff[:12]) +
+                 (" …" if len(fdiff) > 12 else "") if fdiff else "")]
+    topic.send("\n".join(lines))
+
+
 def do_rivedi(st: dict, topic: QuoteTopic, query: str = "") -> None:
     """Rilegge le partite gia' giocate come 40 minuti prima del fischio, con le regole di adesso (storico, gratis).
     Con una squadra (es. "Roma") manda il messaggio di quelle partite; senza, o con una competizione (es. "CL",
@@ -4718,6 +4805,9 @@ def do_rivedi(st: dict, topic: QuoteTopic, query: str = "") -> None:
     learn_teams(st)
     if norm(query) == "finestre":
         do_finestre(st, topic)
+        return
+    if re.fullmatch(r"\d{1,3}", query.strip()):     # es. "45": il controllo a 45 minuti invece che a 40
+        do_anticipo(st, topic, int(query.strip()))
         return
     if norm(query) == "archivio":
         everything, query = archive_matches(st), ""
