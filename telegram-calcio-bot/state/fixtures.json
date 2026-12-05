@@ -142,7 +142,7 @@
       "home": "Chelsea FC",
       "away": "Liverpool FC",
       "kickoff": "2026-12-05T12:30:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "PD",
@@ -160,7 +160,7 @@
       "home": "AC Monza",
       "away": "Como 1907",
       "kickoff": "2026-12-05T14:00:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "BL1",
