@@ -1,15 +1,6 @@
 {
   "fixtures": [
     {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Coventry City FC",
-      "away": "Ipswich Town FC",
-      "kickoff": "2026-12-01T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
       "competition": "PD",
       "league": "La Liga",
       "flag": "🇪🇸",
@@ -115,7 +106,7 @@
       "home": "FC Bayern München",
       "away": "SC Paderborn 07",
       "kickoff": "2026-12-04T19:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "SA",
@@ -124,7 +115,7 @@
       "home": "Bologna FC 1909",
       "away": "AS Roma",
       "kickoff": "2026-12-04T19:45:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "FL1",
@@ -133,7 +124,7 @@
       "home": "Toulouse FC",
       "away": "Paris Saint-Germain FC",
       "kickoff": "2026-12-04T19:45:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -142,7 +133,7 @@
       "home": "Deportivo Alavés",
       "away": "RCD Espanyol de Barcelona",
       "kickoff": "2026-12-04T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
@@ -709,6 +700,42 @@
       "home": "VfB Stuttgart",
       "away": "Lille OSC",
       "kickoff": "2026-12-09T20:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "BL1",
+      "league": "Bundesliga",
+      "flag": "🇩🇪",
+      "home": "Hamburger SV",
+      "away": "FC Schalke 04",
+      "kickoff": "2026-12-11T19:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "Udinese Calcio",
+      "away": "Frosinone Calcio",
+      "kickoff": "2026-12-11T19:45:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "FL1",
+      "league": "Ligue 1",
+      "flag": "🇫🇷",
+      "home": "AJ Auxerre",
+      "away": "Toulouse FC",
+      "kickoff": "2026-12-11T19:45:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PD",
+      "league": "La Liga",
+      "flag": "🇪🇸",
+      "home": "Elche CF",
+      "away": "Sevilla FC",
+      "kickoff": "2026-12-11T20:00:00Z",
       "status": "TIMED"
     }
   ],
