@@ -2,7 +2,7 @@
 Bot QUOTE: come si muovono le quote dei 5 campionati e delle coppe europee (OddsPapi, piano gratuito).
 
 COSA FA
-- 40 minuti prima di ogni orario d'inizio (le formazioni ufficiali escono circa
+- 45 minuti prima di ogni orario d'inizio (le formazioni ufficiali escono circa
   un'ora prima) legge le quote di ADESSO di Pinnacle per tutte le partite di
   quell'orario (UNA chiamata per i 5 campionati insieme, una per le 3 coppe) e
   confronta (dal 20/11/2026 OddsPapi da' lo storico gratis solo per le partite
@@ -31,11 +31,11 @@ COSA FA
   dal suo punto estremo), 🔎 PERCHE' (o ⏱ QUANDO si e' mossa), "Si muovono anche" (gli altri
   movimenti buoni), LETTURA (cosa puo' voler dire, come domanda), colore per la
   riga "Mercato" della Direzione generale e pronostico dalle quote.
-- ULTIMI MINUTI: da 12 a 3 minuti prima del fischio, SOLO se a 40 minuti e'
+- ULTIMI MINUTI: da 12 a 3 minuti prima del fischio, SOLO se a 45 minuti e'
   partito un avviso forte (FORZA_FORTE, 7/10) e se le chiamate del mese lo
   permettono (optional_ok), rilegge le quote (1 chiamata) e scrive: ⚠️
   RIBALTONE (il segnale forte non arriva piu' a 4/10) o 🚨 un altro movimento
-  da 7/10 nato dopo il controllo dei 40 minuti.
+  da 7/10 nato dopo il controllo dei 45 minuti.
 - 🔎 PERCHE' (dal 27/11/2026): sotto il grafico dell'avviso, al posto della
   riga ⏱: come e quando si e' mossa la quota (scritto dal bot) e il possibile
   motivo, cioe' la notizia delle due squadre delle 48 ore prima che va nello
@@ -52,13 +52,13 @@ COSA FA
   (giudizio e colore per la riga Mercato, forza, quote di apertura e di adesso,
   gol e corner attesi). I file Excel lo leggono con Power Query.
 - SEGNALI FORTI (da FORZA_FORTE, 7/10): confronto con SBOBET e SINGBET (le loro
-  quote si leggono a inizio turno e, a 40 minuti, solo per quelle partite:
+  quote si leggono a inizio turno e, a 45 minuti, solo per quelle partite:
   una chiamata per partita, o due per competizione se i forti sono tanti).
   «3 book su 3» = d'accordo; ogni book che non conferma toglie un punto.
   Sono chiamate "in piu'": saltano se il mese e' stretto (optional_ok).
 - La legenda la manda la prima volta e quando cambia (LEGEND_VERSION).
 - Alle 15 legge le quote d'apertura delle partite di fra due giorni (una
-  lettura per i 5 campionati, una per le coppe; se c'e' una lettura dei 40
+  lettura per i 5 campionati, una per le coppe; se c'e' una lettura dei 45
   minuti da meno di 45 minuti vale quella) e a inizio turno lo dice con un
   messaggio breve.
 - COPPE (Champions, Europa e Conference League): le partite arrivano
@@ -80,7 +80,7 @@ PROFILI (dal 22/11/2026, variabile QUOTE_PROFILE):
 - "coppe": il bot di tuo fratello, nel suo repository e con la sua chiave OddsPapi (flusso
   fratello/quote-coppe.yml, che prende il codice da qui). Champions, Europa e Conference League e SERIE B
   (dove non ci sono i fogli e il mercato pesa di piu'), lette insieme con una chiamata; avviso da 3/10;
-  Sbobet e Singbet su OGNI avviso (CONFIRM_FROM); a 40 minuti le partite sotto la soglia nel ✅ niente da
+  Sbobet e Singbet su OGNI avviso (CONFIRM_FROM); a 45 minuti le partite sotto la soglia nel ✅ niente da
   segnalare, come i campionati (dal 29/11/2026; prima il 🕒 quadro dell'orario, QUADRO_ORARIO); elenco letto
   anche il mercoledi' (Serie B del
   fine settimana); argomento "🏆 Quote coppe e B"; gruppo dal secret TELEGRAM_GROUP_ID. Lo stato sta nella
@@ -112,7 +112,7 @@ Uso: python monitor_quote.py                   giro normale
      python monitor_quote.py --mode apertura   aggiorna subito l'elenco delle partite (campionati e coppe)
      python monitor_quote.py --mode riepilogo  riepilogo subito delle partite di domani
      python monitor_quote.py --mode rivedi [--partita Roma]
-                                               rilegge le partite gia' giocate come 40 minuti prima:
+                                               rilegge le partite gia' giocate come 45 minuti prima:
                                                con --partita manda quelle partite; senza, il conto
                                                forti/medi/rumore della settimana e le 3 piu' forti
      python monitor_quote.py --mode perche [--partita Roma]
@@ -209,7 +209,7 @@ CUPS_TOP5_ONLY = ("EL", "ECL")  # Europa e Conference League (dal 21/11/2026): s
 CUP_DISCOVERY_DAY = 6           # domenica alle 15: si leggono sempre le coppe (scopre le partite della settimana)
 CUP_DISCOVERY_DAYS = (CUP_DISCOVERY_DAY, 2) if COPPE else (CUP_DISCOVERY_DAY,)  # profilo coppe: anche il mercoledi'
                                 # (la Serie B del fine settimana: e' anche l'apertura delle partite del venerdi')
-CUP_REREAD = False              # rilettura delle 11 (spenta dal 21/11/2026: le letture delle 15 e dei 40 minuti
+CUP_REREAD = False              # rilettura delle 11 (spenta dal 21/11/2026: le letture delle 15 e dei 45 minuti
 CUP_REREAD_HOUR = 11            #  aggiornano gia' l'elenco)
 CUP_REREAD_AHEAD_HOURS = 36
 TOP5_KEEP_DAYS = 120            # squadre dei 5 campionati ricordate (per il filtro delle coppe) fino a 120 giorni
@@ -219,7 +219,7 @@ APERTURA_HOUR = 15              # 45-54 ore): mercoledi' per il venerdi', gioved
 APERTURA_REUSE_MINUTES = 45     # una lettura fatta fino a 45 minuti prima delle 15 vale come apertura (niente chiamata)
 APERTURA_WINDOW_HOURS = 3       # giro delle 15 (aggiornamento elenco): va bene fino alle 18
 LOOKAHEAD_DAYS = 6              # partite tenute nell'elenco
-RIDOSSO_MINUTES = 40            # minuti prima del fischio d'inizio
+RIDOSSO_MINUTES = 45            # minuti prima del fischio d'inizio (dal 5/12/2026, prima 40: orari a multipli di 15)
 RIDOSSO_LATEST_MINUTES = 12     # in ritardo si fa fino a 12 minuti prima, poi si salta
 MERGE_MINUTES = 15              # orari d'inizio entro 15 minuti: un solo controllo
 REFRESH_MIN_HOURS = 3           # elenco partite riletto al massimo ogni 3 ore se manca una partita (1 chiamata)
@@ -237,7 +237,7 @@ LIVE_ACC = 1                    # solo Pinnacle: punti "book" come 3 book d'acco
 LIVE_FRESH_MINUTES = 8          # una lettura di meno di 8 minuti fa vale ancora (niente seconda chiamata)
 LIVE_TRIES = 3                  # quote di un orario non lette: al massimo 3 tentativi (una chiamata ciascuno)
 OTHER_BOOKS = ["sbobet", "singbet"]     # confronto sui segnali forti (da FORZA_FORTE): le loro quote si leggono a
-OTHER_DAYS = 6                  # inizio turno (base, 1 chiamata per book) e a 40 minuti solo per quelle partite
+OTHER_DAYS = 6                  # inizio turno (base, 1 chiamata per book) e a 45 minuti solo per quelle partite
 OPTIONAL_PER_DAY = 6            # chiamate "in piu'" solo se ne restano 6 per ogni giorno che manca a fine mese
 FINISHED_AFTER_HOURS = 2.5      # 2 ore e mezza dopo il fischio la partita e' finita: c'e' lo storico gratis
 RUN_BUDGET_SECONDS = 170        # tempo massimo per giro (il giro ogni 5 minuti deve poi controllare le notizie)
@@ -257,12 +257,12 @@ STALE_MAX_HOURS = 72            # equilibrata per vincere; ferma da piu' di 72 o
 # L'ampiezza si misura in punti di probabilita' (senza margine) SULLA LINEA DELL'APERTURA: se la linea principale
 # e' cambiata, si guarda come si e' mossa la quota della linea di partenza (cosi' un cambio di linea "di confine"
 # non conta come un movimento grande).
-FORZA_MIN_AVVISO = 3 if COPPE else 4   # avviso a 40 minuti da 4/10 in su (sotto e' rumore); coppe e Serie B da 3
+FORZA_MIN_AVVISO = 3 if COPPE else 4   # avviso a 45 minuti da 4/10 in su (sotto e' rumore); coppe e Serie B da 3
 FORZA_FORTE = 7                 # da 7/10: segnale forte
 CONFIRM_FROM = FORZA_MIN_AVVISO if COPPE else FORZA_FORTE   # confronto con Sbobet e Singbet da qui: sui forti,
                                 # nel profilo coppe su ogni avviso
 QUADRO_ORARIO = False           # 🕒 quadro di tutte le partite dell'orario con le quote (coppe fino al 29/11/2026)
-NIENTE_DA_SEGNALARE = True      # a 40 minuti un messaggio ✅ con le partite senza avviso (campionati dal 23/11/2026,
+NIENTE_DA_SEGNALARE = True      # a 45 minuti un messaggio ✅ con le partite senza avviso (campionati dal 23/11/2026,
                                 # coppe dal 29/11/2026: il rumore detto come tale, al posto del 🕒 quadro)
                                 # e la loro forza, cosi' il silenzio non lascia dubbi (stessa lettura, nessuna chiamata)
 CUP_BUSY_CODES = ("EL", "ECL")  # Europa e Conference League: nei giorni in cui insieme hanno piu' di...
@@ -313,7 +313,7 @@ GROQ_ENDPOINT = "https://api.groq.com/openai/v1/chat/completions"
 # Secondo parere degli ALTRI BOOK con The Odds API (dal 22/11/2026; piano gratuito, 500 crediti al mese, segreto
 # ODDS_API_KEY; solo il bot campionati). 1X2 e linea gol di Betfair Exchange, Matchbook, Marathonbet e 1xBet: fino a
 # 10 book costano come uno, 1 credito per campionato e per mercato. Base all'apertura (alle 15 di due giorni prima),
-# poi a 40 minuti solo per i campionati con un avviso. Solo informazione: una riga 🔁 sotto il segnale, la forza non
+# poi a 45 minuti solo per i campionati con un avviso. Solo informazione: una riga 🔁 sotto il segnale, la forza non
 # cambia. Senza la chiave non fa niente.
 OA_KEY = os.environ.get("ODDS_API_KEY", "").strip()
 OA_ON = bool(OA_KEY) and not COPPE
@@ -330,16 +330,16 @@ OA_RESERVE = 10                 # e altri 10 per le prove a mano
 TOPIC_NAME = "🏆 Quote coppe e B" if COPPE else "📈 Quote"
 TOPIC_COLOR = 16766590 if COPPE else 9367192    # giallo / verde
 KEEP_DAYS = 8                   # partite finite tenute nello stato una settimana (per "rivedi")
-LEGEND_VERSION = 12 if COPPE else 11   # se cambia, la legenda viene rimandata una volta (12/11 = avviso snello,
-                                # senza 🔎, ✅ con quello che si muove; 11 = coppe con il ✅;
-                                # 10 = 🔎 perche', niente 📰;
+LEGEND_VERSION = 13 if COPPE else 12   # se cambia, la legenda viene rimandata una volta (13/12 = avviso 45 minuti
+                                # prima; 12/11 = avviso snello, senza 🔎, ✅ con quello che si muove;
+                                # 11 = coppe con il ✅; 10 = 🔎 perche', niente 📰;
                                 # 9 = ✅ niente da segnalare;
                                 # 8 = riga 🔁 altri book;
                                 # 4 = tabella unica e grafico;
                                 # 5 = gol e corner attesi, ultimi minuti, soglia Europa/Conference, niente riepilogo)
 APERTURA_TRIES = 3              # elenco partite non letto all'apertura: si riprova al giro dopo, al massimo 3 volte
 MARKETS_VERSION = 4             # se cambia, l'elenco dei mercati viene riletto subito (3-4 = corner, gol e tiri di squadra)
-STATS_KEEP = 800                # numeri delle partite tenuti per tarare le soglie (40 minuti e ultimi minuti)
+STATS_KEEP = 800                # numeri delle partite tenuti per tarare le soglie (45 minuti e ultimi minuti)
 PACE_KEEP_DAYS = 10             # file per il Pace Index (mercato.csv): partite degli ultimi 10 giorni
 RIVEDI_DAYS = 8                 # "rivedi": partite giocate negli ultimi 8 giorni
 RIVEDI_BUDGET_SECONDS = 480     # "rivedi" di tutta la settimana: al massimo 8 minuti di letture
@@ -1208,7 +1208,7 @@ def live_finished(st: dict, fid: str) -> bool:
 
 def optional_ok(st: dict, need: int = 1) -> bool:
     """Chiamate "in piu'" (ultimi minuti, rilettura delle coppe) solo se a fine mese ne restano comunque
-    OPTIONAL_PER_DAY per ogni giorno che manca: le letture dei 40 minuti hanno sempre la precedenza."""
+    OPTIONAL_PER_DAY per ogni giorno che manca: le letture dei 45 minuti hanno sempre la precedenza."""
     loc = now_utc().astimezone(ROME)
     days = _calmod.monthrange(loc.year, loc.month)[1] - loc.day + 1
     limit = min(int(st.get("limit") or MONTH_LIMIT), MONTH_LIMIT) - MONTH_RESERVE
@@ -1276,8 +1276,8 @@ def sample_books(bk: dict, times: list) -> dict:
 
 def sim_reads(m: dict, everything: list) -> tuple:
     """Per le prove sulle partite finite: (momenti in cui il bot di adesso avrebbe letto le quote di questa partita,
-    momento del suo controllo dei 40 minuti). Letture: la sua apertura (alle 15 di due giorni prima), le aperture
-    delle 15 dei giorni dopo e ogni controllo dei 40 minuti della stessa famiglia (i 5 campionati si leggono
+    momento del suo controllo dei 45 minuti). Letture: la sua apertura (alle 15 di due giorni prima), le aperture
+    delle 15 dei giorni dopo e ogni controllo dei 45 minuti della stessa famiglia (i 5 campionati si leggono
     insieme, le 3 coppe insieme) e, per gli ultimi minuti, 10 minuti prima del suo orario."""
     cup = m["code"] in CUPS_Q
     fam = sorted((x for x in everything if (x["code"] in CUPS_Q) == cup), key=lambda x: x["ko"])
@@ -3075,7 +3075,7 @@ def flush_quadro(st: dict, topic: "QuoteTopic", qkey: str, group: dict, manual: 
 
 
 def quadro_messages(first: datetime, entries: list) -> list:
-    """Quadro dell'orario: tutte le partite controllate a 40 minuti, prima quelle con l'avviso, poi dalla forza piu'
+    """Quadro dell'orario: tutte le partite controllate a 45 minuti, prima quelle con l'avviso, poi dalla forza piu'
     alta (spezzato se troppo lungo). entries: [forza, avviso, riga]."""
     entries = sorted(entries, key=lambda e: (not e[1], -e[0]))
     n = len(entries)
@@ -3320,7 +3320,7 @@ def due_last(st: dict, cal: list, now: datetime):
 
 
 def due_missed(st: dict, cal: list, now: datetime):
-    """Gruppo con la finestra dei 40 minuti chiusa e qualche partita mai controllata (storico non letto, giro
+    """Gruppo con la finestra dei 45 minuti chiusa e qualche partita mai controllata (storico non letto, giro
     saltato): va detto, perche' il silenzio non sembri «nessun segnale»."""
     for g in kickoff_groups(cal):
         latest = g["first"] - timedelta(minutes=RIDOSSO_LATEST_MINUTES)
@@ -3597,8 +3597,15 @@ PACE_COLUMNS = ("competizione", "data", "ora", "casa", "ospite", "casa_breve", "
                 "corner_att_casa", "corner_att_ospite_ap", "corner_att_ospite", "book", "base")
 
 
-PACE_RIDOSSO = f"{RIDOSSO_MINUTES} minuti"       # colonna «quando»: controllo dei 40 minuti...
+PACE_RIDOSSO = f"{RIDOSSO_MINUTES} minuti"       # colonna «quando»: controllo dei 45 minuti...
 PACE_LAST = "10 minuti"                         # ...o aggiornata negli ultimi minuti (movimento forte o ribaltone)
+
+
+def ridosso_row(row: dict | None) -> bool:
+    """La riga e' del controllo prima della partita? Vale anche per quelle scritte con un altro anticipo (es.
+    «40 minuti», fino al 5/12/2026): cosi' gli ultimi minuti di una partita controllata prima del cambio non saltano."""
+    q = str((row or {}).get("quando") or "")
+    return q == PACE_RIDOSSO or (q != PACE_LAST and re.fullmatch(r"\d+ minuti", q) is not None)
 
 
 def _num(v, dec: int = 2) -> str:
@@ -3852,7 +3859,7 @@ def oa_line(st: dict, m: dict, an: dict) -> str | None:
 
 
 def oa_check(st: dict, cal: list, alerts: list, manual: bool = False) -> None:
-    """A 40 minuti, solo per i campionati con un avviso: una lettura degli altri book per campionato e la riga 🔁 in
+    """A 45 minuti, solo per i campionati con un avviso: una lettura degli altri book per campionato e la riga 🔁 in
     ogni avviso (se ci sono la loro quota dell'apertura e una di adesso)."""
     if not OA_ON:
         return
@@ -4072,7 +4079,7 @@ def missed_text(first: datetime, names_list: list, why: str, parts: list | None 
 
 
 def do_missed(st: dict, topic: QuoteTopic, key: str, group: dict) -> None:
-    """Finestra dei 40 minuti chiusa con partite mai controllate: una riga per dirlo, poi il gruppo e' chiuso."""
+    """Finestra dei 45 minuti chiusa con partite mai controllate: una riga per dirlo, poi il gruppo e' chiuso."""
     left = [m for m in group["matches"] if match_key(m) not in st["done"]]
     print("Bot quote: partite non controllate in tempo: " + ", ".join(f"{m['home_short']}-{m['away_short']}" for m in left))
     quiet = f"limit:{st['month']}" in st["notices"]        # chiamate del mese finite: gia' detto, non a ogni partita
@@ -4089,7 +4096,7 @@ def do_cups(st: dict, key: str, cal: list) -> list:
     """Rilegge l'elenco delle coppe (1 chiamata, senza messaggi): partite pubblicate dopo il lunedi', orari cambiati.
     Se non arriva si riprova al giro dopo, al massimo APERTURA_TRIES volte. Ritorna il calendario aggiornato."""
     if not optional_ok(st):
-        print("Rilettura delle coppe saltata: chiamate del mese da tenere per i 40 minuti")
+        print(f"Rilettura delle coppe saltata: chiamate del mese da tenere per i {RIDOSSO_MINUTES} minuti")
         st["done"].append(key)
         return cal
     before = {fid for fid, rec in st["fixtures"].items() if rec.get("code") in CUPS_Q}
@@ -4129,9 +4136,9 @@ def at_time(R: dict, t: datetime) -> dict:
 
 def last_review(m: dict, names: dict, an: dict, R: dict, alert: bool):
     """Per le prove sulle partite gia' giocate: cosa avrebbero visto gli ULTIMI MINUTI, cioe' le quote di
-    LAST_REVIEW_MINUTES prima del fischio contro quelle del controllo dei 40 minuti (lo storico e' lo stesso: nessuna
+    LAST_REVIEW_MINUTES prima del fischio contro quelle del controllo dei 45 minuti (lo storico e' lo stesso: nessuna
     lettura in piu'). Ritorna (analisi dall'apertura, analisi dell'ultimo tratto, storico dell'ultimo tratto, riga
-    dei 40 minuti, ribaltone) o None."""
+    dei 45 minuti, ribaltone) o None."""
     t40 = m["ko"] - timedelta(minutes=RIDOSSO_MINUTES)
     Rl = at_time(R, m["ko"] - timedelta(minutes=LAST_REVIEW_MINUTES))
     R2 = rebase(Rl, t40)
@@ -4143,10 +4150,10 @@ def last_review(m: dict, names: dict, an: dict, R: dict, alert: bool):
 
 
 def flipped(prev: dict | None, an: dict):
-    """RIBALTONE: l'avviso di 40 minuti prima aveva un segnale forte (da FORZA_FORTE) che adesso, dall'apertura, non
+    """RIBALTONE: l'avviso di 45 minuti prima aveva un segnale forte (da FORZA_FORTE) che adesso, dall'apertura, non
     arriva piu' a FORZA_MIN_AVVISO (rientrato, o nel verso opposto). Ritorna (famiglia, verso, forza di prima,
     forza di adesso) o None."""
-    if not prev or prev.get("avviso") != "SI" or prev.get("quando") != PACE_RIDOSSO:
+    if not prev or prev.get("avviso") != "SI" or not ridosso_row(prev):
         return None
     best = None
     for fam, col, pos in (("side", "segno", "casa"), ("gol", "gol", "Over"), ("gg", "gg", "GG")):
@@ -4180,9 +4187,9 @@ def _trail(fam: str, d: int, names: dict, snaps: list) -> str:
 
 
 def last_base(prev: dict | None, ko: datetime, now: datetime) -> datetime:
-    """Da quando si misura l'ultimo tratto: dal controllo dei 40 minuti di quella partita (se c'e' stato), se no da
+    """Da quando si misura l'ultimo tratto: dal controllo dei 45 minuti di quella partita (se c'e' stato), se no da
     RIDOSSO_MINUTES prima del fischio."""
-    t = parse_time(prev.get("_at")) if prev and prev.get("quando") == PACE_RIDOSSO else None
+    t = parse_time(prev.get("_at")) if ridosso_row(prev) else None
     if t and ko - timedelta(minutes=RIDOSSO_MINUTES + MERGE_MINUTES + 5) <= t < now:
         return t
     return ko - timedelta(minutes=RIDOSSO_MINUTES)
@@ -4191,7 +4198,7 @@ def last_base(prev: dict | None, ko: datetime, now: datetime) -> datetime:
 def last_message(m: dict, names: dict, an: dict, an2: dict | None, R2: dict, prev: dict | None, late: bool, flip,
                  prefix: str = "") -> str:
     """Messaggio degli ULTIMI MINUTI: ⚠️ RIBALTONE (un segnale forte gia' mandato non c'e' piu') o 🚨 un movimento
-    forte nato dopo il controllo dei 40 minuti; tabellina «ora del controllo / adesso», poi come sta dall'apertura e
+    forte nato dopo il controllo dei 45 minuti; tabellina «ora del controllo / adesso», poi come sta dall'apertura e
     il colore per la riga Mercato."""
     lg = COMPS_Q.get(m["code"], {"flag": ""})
     ref = an["ref"]
@@ -4223,7 +4230,7 @@ def last_message(m: dict, names: dict, an: dict, an2: dict | None, R2: dict, pre
         end.append("Dall'apertura: " + " · ".join(signal_head(an, sg, names, short=True) for sg in an["shown"]))
     else:
         end.append(f"Dall'apertura: ⚪ nessun segnale (forza {an['forza']}/10)")
-    was_color = (prev or {}).get("mercato") if (prev or {}).get("quando") == PACE_RIDOSSO else ""
+    was_color = (prev or {}).get("mercato") if ridosso_row(prev) else ""
     if an["color"]:
         now_color = COLOR_TXT[an["color"]]
         end.append(f"Mercato: <b>{now_color}</b> a {esc(names[an['team']])}"
@@ -4235,26 +4242,26 @@ def last_message(m: dict, names: dict, an: dict, an2: dict | None, R2: dict, pre
 
 
 def pace_strong(st: dict, m: dict) -> bool:
-    """A 40 minuti e' partito un avviso forte per questa partita?"""
+    """A 45 minuti e' partito un avviso forte per questa partita?"""
     row = (st.get("pace") or {}).get(match_key(m)) or {}
     try:
         f = int(float(row.get("forza") or 0))
     except (TypeError, ValueError):
         f = 0
-    return row.get("avviso") == "SI" and row.get("quando") == PACE_RIDOSSO and f >= FORZA_FORTE
+    return row.get("avviso") == "SI" and ridosso_row(row) and f >= FORZA_FORTE
 
 
 def do_last(st: dict, topic: QuoteTopic, key: str, group: dict, cal: list) -> int:
     """ULTIMI MINUTI (circa 10 prima del fischio): rilegge le partite del gruppo e scrive SOLO per i casi forti:
-    un movimento da FORZA_FORTE in su nato dopo il controllo dei 40 minuti (misurato solo su quel tratto), o un
+    un movimento da FORZA_FORTE in su nato dopo il controllo dei 45 minuti (misurato solo su quel tratto), o un
     segnale forte gia' mandato che non c'e' piu' (ribaltone). Dal piu' forte; niente doppioni; se il tempo finisce
     si riprende al giro dopo, finche' la finestra e' aperta. Le quote di adesso costano una chiamata: si leggono
-    solo se a 40 minuti era partito un avviso forte (FORZA_FORTE) e se le chiamate del mese lo permettono."""
+    solo se a 45 minuti era partito un avviso forte (FORZA_FORTE) e se le chiamate del mese lo permettono."""
     strong = [m for m in group["matches"] if pace_strong(st, m)]
     stamp = now_utc().isoformat(timespec="minutes")
     if not strong or not optional_ok(st):
         why = (f"nessun segnale forte a {RIDOSSO_MINUTES} minuti" if not strong else
-               "chiamate del mese da tenere per i 40 minuti")
+               f"chiamate del mese da tenere per i {RIDOSSO_MINUTES} minuti")
         print(f"Ultimi minuti: {why}, niente lettura")
         st["done"].append(key)
         st["log"].append(f"{stamp} ultimi minuti saltati: {why}")
@@ -4657,7 +4664,7 @@ def archive_matches(st: dict) -> list:
 
 def do_finestre(st: dict, topic: QuoteTopic) -> None:
     """Prova (nessuna chiamata): quanto conta la distanza dell'apertura dal fischio. Le partite dell'archivio rilette
-    con lo storico completo (3 book) 40 minuti prima, con la base a venerdi' 15 (come adesso) o a 24, 48, 72 ore dal
+    con lo storico completo (3 book) 45 minuti prima, con la base a venerdi' 15 (come adesso) o a 24, 48, 72 ore dal
     fischio: avvisi (forza da 4) e movimento di Pinnacle (punti del lato e dei gol) per giorno della partita."""
     ensure_markets(st)
     learn_teams(st)
@@ -4705,7 +4712,8 @@ def do_finestre(st: dict, topic: QuoteTopic) -> None:
             lines.append(f"  base {lab}: avvisi {sum(1 for r in sel if r[i][0] >= FORZA_MIN_AVVISO)} · lato "
                          f"{med(r[i][1] for r in sel)} punti · gol {med(r[i][2] for r in sel)} punti")
     tot = [f"base {lab}: {sum(1 for _, r in rows if r[i][0] >= FORZA_MIN_AVVISO)}" for i, (lab, _) in enumerate(opts)]
-    topic.send(f"🧪 <b>Finestre</b>: {len(rows)} partite (6-8 novembre), 3 book, storico completo, 40 minuti prima. "
+    topic.send(f"🧪 <b>Finestre</b>: {len(rows)} partite (6-8 novembre), 3 book, storico completo, "
+               f"{RIDOSSO_MINUTES} minuti prima. "
                f"Avvisi da {FORZA_MIN_AVVISO}/10 e movimento mediano di Pinnacle per base\n" + "\n".join(lines)
                + "\n<b>Totale avvisi</b> · " + " · ".join(tot))
 
@@ -4798,7 +4806,7 @@ def do_anticipo(st: dict, topic: QuoteTopic, minutes: int) -> None:
 
 
 def do_rivedi(st: dict, topic: QuoteTopic, query: str = "") -> None:
-    """Rilegge le partite gia' giocate come 40 minuti prima del fischio, con le regole di adesso (storico, gratis).
+    """Rilegge le partite gia' giocate come 45 minuti prima del fischio, con le regole di adesso (storico, gratis).
     Con una squadra (es. "Roma") manda il messaggio di quelle partite; senza, o con una competizione (es. "CL",
     "coppe"), il conto forti/medi/rumore e le RIVEDI_TOP piu' forti come sarebbero arrivate."""
     ensure_markets(st, force=st.get("markets_v") != MARKETS_VERSION)     # prova a mano: mercati nuovi subito
@@ -4806,7 +4814,7 @@ def do_rivedi(st: dict, topic: QuoteTopic, query: str = "") -> None:
     if norm(query) == "finestre":
         do_finestre(st, topic)
         return
-    if re.fullmatch(r"\d{1,3}", query.strip()):     # es. "45": il controllo a 45 minuti invece che a 40
+    if re.fullmatch(r"\d{1,3}", query.strip()):     # es. "40": il controllo a 40 minuti invece che a 45
         do_anticipo(st, topic, int(query.strip()))
         return
     if norm(query) == "archivio":
@@ -4839,7 +4847,7 @@ def do_rivedi(st: dict, topic: QuoteTopic, query: str = "") -> None:
             continue
         an0 = analyze(R0, m["ko"])          # come prima: 3 book, storico completo
         an = analyze(R, m["ko"])            # come adesso: Pinnacle visto nelle letture del bot...
-        if an["forza"] >= FORZA_FORTE:      # ...e sui segnali forti Sbobet e Singbet (inizio turno e 40 minuti)
+        if an["forza"] >= FORZA_FORTE:      # ...e sui segnali forti Sbobet e Singbet (inizio turno e 45 minuti)
             full = fetch_history(st, m["fid"], BOOKMAKERS, force=True)
             turn = sim_turn(m, everything)
             an = apply_books(st, an, R, {b: sample_books(full[b], [turn, t40]) for b in OTHER_BOOKS if b in full},
@@ -4920,9 +4928,9 @@ def do_rivedi(st: dict, topic: QuoteTopic, query: str = "") -> None:
 
 def do_esempio(st: dict, topic: QuoteTopic, query: str = "") -> None:
     """Prova grafica nel gruppo, con quote vere e nessuna chiamata (solo storico): la legenda e tre avvisi di partite
-    gia' giocate, rilette 40 minuti prima: un calo che ha tenuto, uno tornato indietro (↩️) e uno solo sui gol; poi
+    gia' giocate, rilette 45 minuti prima: un calo che ha tenuto, uno tornato indietro (↩️) e uno solo sui gol; poi
     un esempio di ✅ NIENTE DA SEGNALARE con le partite lette senza avviso (orari diversi messi insieme), un esempio
-    degli ULTIMI MINUTI (il movimento piu' forte tra 40 e 8 minuti prima trovato in quelle partite, o un
+    degli ULTIMI MINUTI (il movimento piu' forte tra 45 e 8 minuti prima trovato in quelle partite, o un
     ribaltone), un ribaltone FINTO se non ce n'e' uno vero, e la riga «Non controllate».
     Con query "tutto" anche l'apertura delle coppe, un riepilogo con l'andamento e il riepilogo di una coppa."""
     ensure_markets(st)
@@ -4934,7 +4942,8 @@ def do_esempio(st: dict, topic: QuoteTopic, query: str = "") -> None:
         topic.send(text)
         time.sleep(SEND_DELAY_GROUP_SECONDS)
     send("🧪 <b>Prova grafica del bot quote</b>: qui sotto " + ("un esempio di ogni messaggio" if full else
-         "la legenda, tre avvisi di 40 minuti prima" + (", un ✅ niente da segnalare" if NIENTE_DA_SEGNALARE else "")
+         f"la legenda, tre avvisi di {RIDOSSO_MINUTES} minuti prima"
+         + (", un ✅ niente da segnalare" if NIENTE_DA_SEGNALARE else "")
          + " e un esempio degli ultimi minuti") + ", con quote vere di "
          "partite già giocate. Sono solo esempi, non segnali.")
     if not MUTO:
@@ -4986,7 +4995,7 @@ def do_esempio(st: dict, topic: QuoteTopic, query: str = "") -> None:
         days = sorted({m["ko"].astimezone(ROME).date() for m, _, _, _ in reads if m["code"] == "SA"})
         dd = [day_text(datetime(d.year, d.month, d.day, 12, tzinfo=ROME)) for d in days]
         label = ", ".join(dd[:-1]) + " e " + dd[-1] if len(dd) > 1 else dd[0]
-        for text in riepilogo_messages(rows, f"{label} (quote di 40 minuti prima)", True):
+        for text in riepilogo_messages(rows, f"{label} (quote di {RIDOSSO_MINUTES} minuti prima)", True):
             send(text)
     if full and cups:
         d0, c0 = cups[0]["ko"].astimezone(ROME).date(), cups[0]["code"]
@@ -5015,8 +5024,9 @@ def do_esempio(st: dict, topic: QuoteTopic, query: str = "") -> None:
         send(last_message(m, names, anl, an2, R2, prev, True, flip,
                           prefix=f"🧪 <b>ESEMPIO degli ultimi minuti</b>{note} · "))
     else:
-        send("🧪 <b>ESEMPIO degli ultimi minuti</b>: in queste partite tra 40 e 8 minuti prima non si è mosso "
-             "niente, quindi non sarebbe arrivato nessun messaggio (è il caso più frequente).")
+        send(f"🧪 <b>ESEMPIO degli ultimi minuti</b>: in queste partite tra {RIDOSSO_MINUTES} e {LAST_REVIEW_MINUTES} "
+             "minuti prima non si è mosso niente, quindi non sarebbe arrivato nessun messaggio (è il caso più "
+             "frequente).")
     if not (last and last[0]):          # nessun ribaltone vero: uno FINTO, per vedere com'e' fatto il messaggio
         strong = next((found[k] for k in ("che ha tenuto", "tornato indietro", "solo sui gol")
                        if k in found and any(sg["forza"] >= FORZA_FORTE for sg in found[k][2]["shown"])), None)
@@ -5046,7 +5056,7 @@ def send_news(st: dict, topic: QuoteTopic, m: dict, names: dict, reply_to: int |
               record: bool = True) -> bool:
     """📰 NOTIZIE SOTTO L'AVVISO: in risposta all'avviso appena mandato, le notizie delle due squadre (conferenze,
     infortuni, formazioni, allenatore) delle ultime NOTIZIE_ORE ore, dal registro del bot notizie (nessuna chiamata).
-    Se per la partita c'e' gia' stato un messaggio 📰 (avviso dei 40 minuti, poi ultimi minuti) solo quelle uscite
+    Se per la partita c'e' gia' stato un messaggio 📰 (avviso dei 45 minuti, poi ultimi minuti) solo quelle uscite
     dopo. Niente messaggio se non ce ne sono. record=False (prove): non segna la partita. True se e' partito."""
     if not NOTIZIE_SOTTO_AVVISO:
         return False

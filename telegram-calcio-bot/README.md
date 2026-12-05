@@ -113,7 +113,7 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   poco, ma il venerdì sera aveva solo 6 ore di finestra (movimento mediano di
   Pinnacle 0,2 punti contro 2,7 con 48 ore). Alle 15 il bot legge le quote di
   Pinnacle (una chiamata per i 5 campionati, una per le coppe; se c'è una
-  lettura dei 40 minuti da meno di 45 minuti vale quella) e a inizio turno lo
+  lettura dei 45 minuti da meno di 45 minuti vale quella) e a inizio turno lo
   dice con un messaggio breve. Una partita letta per la prima volta dopo
   l'apertura parte dalla sua prima lettura.
 - **Coppe europee** (⭐ Champions, 🟠 Europa e 🟢 Conference League): le
@@ -125,7 +125,7 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   agosto (`CUPS_TOP5_MONTHS`). Le squadre dei 5 campionati hanno gli stessi nomi
   italiani e hashtag del campionato: il bot li impara dalle partite di
   campionato, senza chiamate. (La rilettura delle 11 è spenta dal 21/11/2026:
-  le letture delle 15 e dei 40 minuti aggiornano già l'elenco.)
+  le letture delle 15 e dei 45 minuti aggiornano già l'elenco.)
 - **Riepilogo delle 19**: spento dal 14/11/2026 (`RIEPILOGO_AUTO` in cima a
   `monitor_quote.py`). A mano resta: «Prova bot quote» → riepilogo.
 - **Forza del segnale (1-10)** = 2 × ampiezza (1-5: punti di probabilità
@@ -139,10 +139,16 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   forte, 4-6 medio (da farsi domande), sotto 4 rumore. Le soglie sono in cima
   a `monitor_quote.py` (`FORZA_MIN_AVVISO`, `FORZA_FORTE`, `LEV_SIDE`,
   `LEV_GOL`, `LEV_GG`).
-- **A ridosso**: 40 minuti prima di ogni orario d'inizio (formazioni già
+- **A ridosso**: **45 minuti** prima di ogni orario d'inizio (formazioni già
   uscite) legge le quote di adesso di Pinnacle di tutte le partite di
   quell'orario con **una chiamata** (i 5 campionati insieme, o le 3 coppe
-  insieme) e confronta adesso con l'apertura.
+  insieme) e confronta adesso con l'apertura. (45 minuti dal 5/12/2026, prima
+  40: così l'avviso arriva a un quarto d'ora tondo, es. partita delle 20:45 →
+  verso le 20:00. Sulle 67 partite del 27/11-5/12, tra 45 e 40 minuti prima
+  Pinnacle si è mosso di 0,1 punti di mediana e in 29 era fermo; avvisi 10
+  invece di 11, cambiano solo partite al limite della soglia (4/10), i forti
+  sono uguali. Prova: «Prova bot quote» → rivedi con «partita» = un numero di
+  minuti, es. 40.)
   Arriva un **avviso** solo se un movimento ha forza 4/10 o più; per
   🟠 Europa e 🟢 Conference League, nelle sere in cui insieme hanno più di 8
   partite, **solo da 6/10** (`CUP_BUSY_MATCHES`, `FORZA_MIN_BUSY`). Gli avvisi
@@ -200,13 +206,13 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   verso l'Under (2/10)»). L'ora tra parentesi se diversa da quella del
   titolo. Se nello stesso
   orario c'erano avvisi o partite non controllate il titolo è «Le altre delle
-  …». Usa la stessa lettura dei 40 minuti: **nessuna chiamata in più**. Se le
+  …». Usa la stessa lettura dei 45 minuti: **nessuna chiamata in più**. Se le
   partite sono tutte con l'avviso non arriva. Si spegne in cima a
   `monitor_quote.py` (`NIENTE_DA_SEGNALARE`). Nel controllo a mano diventa
   «🔎 Controllo a mano · …: niente da segnalare».
 - **📰 Notizie sotto l'avviso: SPENTE dal 27/11/2026** (rendevano tutto più
   pesante da vedere). Per riaccenderle:
-  `NOTIZIE_SOTTO_AVVISO = True`. Com'erano: subito dopo ogni avviso (40 minuti prima e
+  `NOTIZIE_SOTTO_AVVISO = True`. Com'erano: subito dopo ogni avviso (prima della partita e
   ultimi minuti), in risposta, arrivava un messaggio con le notizie delle due
   squadre delle ultime 36 ore: conferenze stampa, infortuni, formazioni e
   allenatore (non le generali), al massimo 4 per squadra, dalla più recente,
@@ -217,7 +223,7 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   regola in cima a `monitor_quote.py` (`NOTIZIE_SOTTO_AVVISO`, `NOTIZIE_ORE`,
   `NOTIZIE_PER_SQUADRA`); il codice è in `notizie_partita.py`.
 - **Segnali forti (da 7/10): confronto con Sbobet e Singbet**. Le loro quote
-  si leggono a inizio turno (base) e, a 40 minuti, solo per le partite con un
+  si leggono a inizio turno (base) e, a 45 minuti, solo per le partite con un
   segnale forte: una chiamata per partita (`/odds`), o due per competizione se
   i forti sono più di due. «3 book su 3» = tutti d'accordo; ogni book che non
   conferma toglie un punto (come prima: un forte può scendere a 5-6). Un book
@@ -228,7 +234,7 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   gratuito, 500 crediti al mese, secret `ODDS_API_KEY`) il bot legge anche
   Betfair Exchange, Matchbook, Marathonbet e 1xBet sui 5 campionati: la base
   all'apertura (1X2 e linea gol, 1 credito per campionato e per mercato: fino a
-  10 book costano come uno) e, a 40 minuti, una lettura solo per i campionati
+  10 book costano come uno) e, a 45 minuti, una lettura solo per i campionati
   con un avviso. Sotto il segnale una riga 🔁: quanti si sono mossi nello stesso
   verso su segno e linea gol; per il GG (letto partita per partita, 1 credito,
   solo per gli avvisi con un segnale GG) quanti sono già alle quote di adesso
@@ -236,21 +242,21 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   il GG lo danno 1xBet e Matchbook. Circa 300-360 crediti al mese; ne tiene da
   parte 6 per ogni giorno che manca a fine mese. Senza la chiave non fa niente.
   Prova: «Prova bot quote» → `altribook` (circa 16 crediti, nel registro).
-- **Ultimi minuti**: da 12 a 3 minuti prima del fischio, **solo se a 40
+- **Ultimi minuti**: da 12 a 3 minuti prima del fischio, **solo se a 45
   minuti è partito un avviso forte** (7/10 o più) e se le chiamate del mese lo
   permettono, il bot rilegge le quote (una chiamata) e scrive: ⚠️
   **ribaltone**, cioè il segnale forte dall'apertura non arriva più a 4/10,
-  oppure 🚨 un altro movimento da 7/10 in su nato dopo il controllo dei 40
+  oppure 🚨 un altro movimento da 7/10 in su nato dopo il controllo dei 45
   minuti. Tabellina «ora del controllo / adesso», come sta dall'apertura e il
   colore aggiornato per la riga «Mercato».
 - **Non controllate**: se una partita non è nell'elenco di OddsPapi, se
   Pinnacle adesso non la quota, se manca una quota di partenza (letta per la
-  prima volta a 40 minuti) o se le quote non si riescono a leggere entro 12
+  prima volta a 45 minuti) o se le quote non si riescono a leggere entro 12
   minuti dal fischio (al massimo 3 tentativi), il bot lo scrive (prima del ✅
   delle altre). Così ogni partita controllata o no ha sempre un messaggio.
 - **File per i Pace Index**: `state/mercato.csv`, una riga per partita
   controllata (separatore `;`, numeri con il punto): competizione, data, ora,
-  squadre, quando (40 minuti, 10 minuti, a mano), forza, avviso SI/NO, colore
+  squadre, quando (45 minuti, fino al 5/12/2026 «40 minuti»; 10 minuti; a mano), forza, avviso SI/NO, colore
   per la riga «Mercato» e a quale squadra si riferisce, verso e forza di
   segno / gol / GG, quote 1X2, asiatico e linea gol di apertura e di adesso,
   gol e corner attesi di apertura e di adesso. Tiene le partite degli ultimi
@@ -269,7 +275,7 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   nomi delle squadre nuove e l'elenco dei mercati: **circa 200-210 chiamate al
   mese**. Le chiamate «in più» (Sbobet e Singbet, ultimi minuti) partono solo
   se a fine mese ne restano almeno 6 per ogni giorno che manca
-  (`OPTIONAL_PER_DAY`): le letture dei 40 minuti hanno sempre la precedenza.
+  (`OPTIONAL_PER_DAY`): le letture dei 45 minuti hanno sempre la precedenza.
   Togliere partite di Europa e Conference fa risparmiare poco: si paga per
   orario d'inizio, non per partita. Il piano a pagamento con i 3 book
   (Pinnacle, Sbobet, Singbet, calcio) costa 95 $ al mese (21/11/2026). Il contatore si allinea a quello
@@ -280,7 +286,7 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   doppioni. Prove a mano: Actions → «Prova bot quote» → Run workflow
   (test = prova completa, ora = controllo subito delle prossime partite,
   apertura = aggiorna subito l'elenco, riepilogo = riepilogo subito di domani,
-  rivedi = rilegge le partite già giocate negli ultimi 8 giorni come 40 minuti
+  rivedi = rilegge le partite già giocate negli ultimi 8 giorni come 45 minuti
   prima: con «partita» vuoto il conto forti/medi/rumore e le 3 più forti, con
   una squadra il messaggio di quella partita; perche = prova dell'avviso
   («🧪 PROVA AVVISO»; con il 🔎 acceso «PROVA PERCHÉ» e una chiamata Groq per

@@ -2,10 +2,10 @@ name: Prova bot quote
 
 # Si lancia a mano da GitHub: Actions -> "Prova bot quote" -> Run workflow.
 #   test      = prova completa (legenda + esempio di riepilogo e di avviso nel gruppo)
-#   ora       = controllo subito delle prossime partite (come quello di 40 minuti prima)
+#   ora       = controllo subito delle prossime partite (come quello di 45 minuti prima)
 #   apertura  = aggiorna subito l'elenco delle partite
 #   riepilogo = riepilogo subito delle partite di domani (quello automatico delle 19 e' spento)
-#   esempio   = prova grafica nel gruppo con quote vere: legenda, tre avvisi di 40 minuti prima (calo che tiene,
+#   esempio   = prova grafica nel gruppo con quote vere: legenda, tre avvisi di 45 minuti prima (calo che tiene,
 #               tornato indietro, solo gol), un ✅ niente da segnalare, un esempio degli ultimi minuti e la riga
 #               «Non controllate»;
 #               con "partita" = tutto anche apertura delle coppe e riepiloghi
@@ -14,9 +14,11 @@ name: Prova bot quote
 #   perche    = prova dell'avviso: come sarebbe adesso, con le quote dell'ultima lettura del bot (nessuna chiamata
 #               OddsPapi; con il 🔎 acceso anche il motivo scritto da Groq): con "partita" = una squadra, la sua prossima
 #               partita; vuoto o una competizione = le 3 partite piu' mosse dei prossimi 3 giorni
-#   rivedi    = rilegge le partite gia' giocate (ultimi 8 giorni) come 40 minuti prima, con le regole di adesso:
+#   rivedi    = rilegge le partite gia' giocate (ultimi 8 giorni) come 45 minuti prima, con le regole di adesso:
 #               "partita" vuoto = conto forti/medi/rumore della settimana e le 3 piu' forti nel gruppo;
-#               "partita" con una squadra (es. Roma) = il messaggio di quella partita
+#               "partita" con una squadra (es. Roma) = il messaggio di quella partita;
+#               "partita" con un numero di minuti (es. 40) = il controllo a quei minuti invece che a 45, solo
+#               Pinnacle, quanto cambiano quote, linee e avvisi (meglio con muto)
 # "partita" vale anche per test, ora e riepilogo e accetta una competizione: SA, PL, PD, BL1, FL1, CL, EL, ECL o
 # "coppe" (es. test + coppe = prova sulle prossime partite delle coppe; rivedi + CL = conto della Champions).
 # Ogni prova consuma da 0 a 4 chiamate delle 250 del mese (lo storico delle quote e' gratis).
