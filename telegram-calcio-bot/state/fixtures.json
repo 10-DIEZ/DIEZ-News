@@ -61,7 +61,7 @@
       "home": "Real Racing Club de Santander",
       "away": "RC Deportivo La Coruña",
       "kickoff": "2026-12-05T13:00:00Z",
-      "status": "FINISHED"
+      "status": "TIMED"
     },
     {
       "competition": "SA",
@@ -151,7 +151,7 @@
       "home": "Rayo Vallecano de Madrid",
       "away": "Levante UD",
       "kickoff": "2026-12-05T15:15:00Z",
-      "status": "FINISHED"
+      "status": "TIMED"
     },
     {
       "competition": "FL1",
@@ -196,7 +196,7 @@
       "home": "Villarreal CF",
       "away": "Real Sociedad de Fútbol",
       "kickoff": "2026-12-05T17:30:00Z",
-      "status": "FINISHED"
+      "status": "TIMED"
     },
     {
       "competition": "BL1",
@@ -268,7 +268,7 @@
       "home": "FC Barcelona",
       "away": "RC Celta de Vigo",
       "kickoff": "2026-12-05T20:00:00Z",
-      "status": "FINISHED"
+      "status": "TIMED"
     },
     {
       "competition": "SA",
@@ -277,7 +277,7 @@
       "home": "Genoa CFC",
       "away": "Torino FC",
       "kickoff": "2026-12-06T11:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -295,7 +295,7 @@
       "home": "SS Lazio",
       "away": "Atalanta BC",
       "kickoff": "2026-12-06T14:00:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "PL",
@@ -304,7 +304,7 @@
       "home": "Newcastle United FC",
       "away": "Sunderland AFC",
       "kickoff": "2026-12-06T14:00:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "PL",
@@ -313,7 +313,7 @@
       "home": "Everton FC",
       "away": "Fulham FC",
       "kickoff": "2026-12-06T14:00:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "FL1",
@@ -322,7 +322,7 @@
       "home": "ES Troyes AC",
       "away": "Olympique Lyonnais",
       "kickoff": "2026-12-06T14:00:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "BL1",
