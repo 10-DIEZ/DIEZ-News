@@ -1,4 +1,4 @@
-Aggiornato: 05/12/2026 15:31 (ora italiana) - richieste ESPN 45, football-data 11
+Aggiornato: 06/12/2026 15:33 (ora italiana) - richieste ESPN 45, football-data 11
 -- coppe
 2024/25 Champions League: 189 partite, 189 giocate, 0 giocate senza statistiche, 0 passate ma ancora 'da giocare' su ESPN
 2024/25 Europa League: 189 partite, 189 giocate, 0 giocate senza statistiche, 0 passate ma ancora 'da giocare' su ESPN
