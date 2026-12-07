@@ -43,7 +43,7 @@
       "home": "Chelsea FC",
       "away": "Liverpool FC",
       "kickoff": "2026-12-05T12:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -112,19 +112,10 @@
       "competition": "PL",
       "league": "Premier League",
       "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Manchester United FC",
-      "away": "Coventry City FC",
-      "kickoff": "2026-12-05T15:00:00Z",
-      "status": "TIMED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
       "home": "Leeds United FC",
       "away": "Ipswich Town FC",
       "kickoff": "2026-12-05T15:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
@@ -133,7 +124,7 @@
       "home": "AFC Bournemouth",
       "away": "Hull City AFC",
       "kickoff": "2026-12-05T15:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
@@ -142,7 +133,7 @@
       "home": "Aston Villa FC",
       "away": "Crystal Palace FC",
       "kickoff": "2026-12-05T15:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -163,6 +154,15 @@
       "status": "FINISHED"
     },
     {
+      "competition": "PL",
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "home": "Manchester United FC",
+      "away": "Coventry City FC",
+      "kickoff": "2026-12-05T16:35:00Z",
+      "status": "FINISHED"
+    },
+    {
       "competition": "SA",
       "league": "Serie A",
       "flag": "🇮🇹",
@@ -178,7 +178,7 @@
       "home": "Nottingham Forest FC",
       "away": "Brighton & Hove Albion FC",
       "kickoff": "2026-12-05T17:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -250,7 +250,7 @@
       "home": "Brentford FC",
       "away": "Manchester City FC",
       "kickoff": "2026-12-05T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -295,7 +295,7 @@
       "home": "Newcastle United FC",
       "away": "Sunderland AFC",
       "kickoff": "2026-12-06T14:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
@@ -304,7 +304,7 @@
       "home": "Everton FC",
       "away": "Fulham FC",
       "kickoff": "2026-12-06T14:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "FL1",
@@ -349,7 +349,7 @@
       "home": "Tottenham Hotspur FC",
       "away": "Arsenal FC",
       "kickoff": "2026-12-06T16:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "BL1",
