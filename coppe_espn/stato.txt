@@ -1,4 +1,4 @@
-Aggiornato: 07/12/2026 18:18 (ora italiana) - richieste ESPN 45, football-data 11
+Aggiornato: 08/12/2026 17:55 (ora italiana) - richieste ESPN 48, football-data 11
 -- coppe
 2024/25 Champions League: 189 partite, 189 giocate, 0 giocate senza statistiche, 0 passate ma ancora 'da giocare' su ESPN
 2024/25 Europa League: 189 partite, 189 giocate, 0 giocate senza statistiche, 0 passate ma ancora 'da giocare' su ESPN
@@ -32,25 +32,25 @@ Aggiornato: 07/12/2026 18:18 (ora italiana) - richieste ESPN 45, football-data 1
 Belgio 2025/26: 311 partite, ultima 24/05/2026
 Belgio 2026/27: 117 partite, ultima 29/11/2026
 Bundesliga 2025/26: 306 partite, ultima 16/05/2026
-Bundesliga 2026/27: 99 partite, ultima 29/11/2026
+Bundesliga 2026/27: 108 partite, ultima 06/12/2026
 Premier League 2025/26: 380 partite, ultima 24/05/2026
-Premier League 2026/27: 130 partite, ultima 03/12/2026
+Premier League 2026/27: 140 partite, ultima 06/12/2026
 Ligue 1 2025/26: 306 partite, ultima 17/05/2026
-Ligue 1 2026/27: 108 partite, ultima 29/11/2026
+Ligue 1 2026/27: 117 partite, ultima 06/12/2026
 Grecia 2025/26: 236 partite, ultima 21/05/2026
-Grecia 2026/27: 83 partite, ultima 29/11/2026
+Grecia 2026/27: 89 partite, ultima 07/12/2026
 Serie A 2025/26: 380 partite, ultima 24/05/2026
-Serie A 2026/27: 130 partite, ultima 30/11/2026
+Serie A 2026/27: 140 partite, ultima 07/12/2026
 Olanda 2025/26: 306 partite, ultima 17/05/2026
-Olanda 2026/27: 126 partite, ultima 29/11/2026
+Olanda 2026/27: 134 partite, ultima 06/12/2026
 Portogallo 2025/26: 306 partite, ultima 16/05/2026
-Portogallo 2026/27: 107 partite, ultima 30/11/2026
+Portogallo 2026/27: 116 partite, ultima 07/12/2026
 Scozia 2025/26: 228 partite, ultima 17/05/2026
-Scozia 2026/27: 95 partite, ultima 02/12/2026
+Scozia 2026/27: 101 partite, ultima 07/12/2026
 LaLiga 2025/26: 380 partite, ultima 24/05/2026
-LaLiga 2026/27: 141 partite, ultima 02/12/2026
+LaLiga 2026/27: 151 partite, ultima 07/12/2026
 Turchia 2025/26: 306 partite, ultima 17/05/2026
-Turchia 2026/27: 117 partite, ultima 30/11/2026
+Turchia 2026/27: 126 partite, ultima 07/12/2026
 -- squadre delle coppe 2026/27: 108 (5 campionati 38, Portogallo/Olanda/Turchia/Belgio/Grecia/Scozia 25, altre 45)
    altre (controllare che non ci sia una squadra dei 5 campionati o di football-data): AGF, Ararat-Armenia, Bodo/Glimt, Borac Banja Luka, CSKA Sofia, Dinamo Zagreb, Egnatia, F.C. København, FC Lugano, FC Midtjylland, FC Nordsjælland, FC Thun, Ferencvaros, Hajduk Split, Hapoel Be'er, Iberia 1999, Inter D'Escaldes, Jablonec, Jagiellonia Bialystok, Kairat Almaty, Kauno Zalgiris, KuPS Kuopio, LASK Linz, Lech Poznan, Levski Sofia, Lillestrom, Lincoln Red Imps, Mjällby AIF, NK Celje, Omonia Nicosia, Pafos, RB Salzburg, Red Star Belgrade, Riga FC, SK Brann, SK Sturm Graz, Sabah FK, Shakhtar Donetsk, Slavia Prague, Slovan Bratislava, Sparta Prague, Torreense, Universitatea Craiova, Viking FK, Viktoria Plzen
 -- prossime partite con almeno una squadra dei 5 campionati: 33 {'T5-ALTRE': 13, 'T5-FD': 10, 'T5-T5': 10}
