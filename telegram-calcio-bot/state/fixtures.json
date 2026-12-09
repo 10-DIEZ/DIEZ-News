@@ -1,231 +1,6 @@
 {
   "fixtures": [
     {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Chelsea FC",
-      "away": "Liverpool FC",
-      "kickoff": "2026-12-05T12:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PD",
-      "league": "La Liga",
-      "flag": "🇪🇸",
-      "home": "Real Racing Club de Santander",
-      "away": "RC Deportivo La Coruña",
-      "kickoff": "2026-12-05T13:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
-      "home": "AC Monza",
-      "away": "Como 1907",
-      "kickoff": "2026-12-05T14:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "BL1",
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "home": "1. FC Union Berlin",
-      "away": "Hamburger SV",
-      "kickoff": "2026-12-05T14:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "BL1",
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "home": "Bayer 04 Leverkusen",
-      "away": "Borussia Mönchengladbach",
-      "kickoff": "2026-12-05T14:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "BL1",
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "home": "RB Leipzig",
-      "away": "1. FSV Mainz 05",
-      "kickoff": "2026-12-05T14:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "BL1",
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "home": "SC Freiburg",
-      "away": "TSG 1899 Hoffenheim",
-      "kickoff": "2026-12-05T14:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "BL1",
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "home": "FC Augsburg",
-      "away": "1. FC Köln",
-      "kickoff": "2026-12-05T14:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Leeds United FC",
-      "away": "Ipswich Town FC",
-      "kickoff": "2026-12-05T15:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "AFC Bournemouth",
-      "away": "Hull City AFC",
-      "kickoff": "2026-12-05T15:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Aston Villa FC",
-      "away": "Crystal Palace FC",
-      "kickoff": "2026-12-05T15:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PD",
-      "league": "La Liga",
-      "flag": "🇪🇸",
-      "home": "Rayo Vallecano de Madrid",
-      "away": "Levante UD",
-      "kickoff": "2026-12-05T15:15:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "FL1",
-      "league": "Ligue 1",
-      "flag": "🇫🇷",
-      "home": "Lille OSC",
-      "away": "AJ Auxerre",
-      "kickoff": "2026-12-05T16:15:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Manchester United FC",
-      "away": "Coventry City FC",
-      "kickoff": "2026-12-05T16:35:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
-      "home": "Frosinone Calcio",
-      "away": "FC Internazionale Milano",
-      "kickoff": "2026-12-05T17:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Nottingham Forest FC",
-      "away": "Brighton & Hove Albion FC",
-      "kickoff": "2026-12-05T17:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PD",
-      "league": "La Liga",
-      "flag": "🇪🇸",
-      "home": "Villarreal CF",
-      "away": "Real Sociedad de Fútbol",
-      "kickoff": "2026-12-05T17:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "BL1",
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "home": "Eintracht Frankfurt",
-      "away": "SV Werder Bremen",
-      "kickoff": "2026-12-05T17:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
-      "home": "SSC Napoli",
-      "away": "US Lecce",
-      "kickoff": "2026-12-05T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "FL1",
-      "league": "Ligue 1",
-      "flag": "🇫🇷",
-      "home": "AS Monaco FC",
-      "away": "Angers SCO",
-      "kickoff": "2026-12-05T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "FL1",
-      "league": "Ligue 1",
-      "flag": "🇫🇷",
-      "home": "Racing Club de Lens",
-      "away": "Le Havre AC",
-      "kickoff": "2026-12-05T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "FL1",
-      "league": "Ligue 1",
-      "flag": "🇫🇷",
-      "home": "RC Strasbourg Alsace",
-      "away": "FC Lorient",
-      "kickoff": "2026-12-05T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "FL1",
-      "league": "Ligue 1",
-      "flag": "🇫🇷",
-      "home": "Paris FC",
-      "away": "Le Mans FC",
-      "kickoff": "2026-12-05T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Brentford FC",
-      "away": "Manchester City FC",
-      "kickoff": "2026-12-05T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PD",
-      "league": "La Liga",
-      "flag": "🇪🇸",
-      "home": "FC Barcelona",
-      "away": "RC Celta de Vigo",
-      "kickoff": "2026-12-05T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
       "competition": "SA",
       "league": "Serie A",
       "flag": "🇮🇹",
@@ -1013,8 +788,8 @@
       "name": "ACF Fiorentina",
       "shortName": "Fiorentina",
       "tla": "FIO",
-      "coach": "Fabio Grosso",
-      "coach_last": "Grosso",
+      "coach": "Paolo Vanoli",
+      "coach_last": "Vanoli",
       "league": "Serie A"
     },
     {
@@ -1037,8 +812,8 @@
       "name": "Bologna FC 1909",
       "shortName": "Bologna",
       "tla": "BOL",
-      "coach": "Domenico Tedesco",
-      "coach_last": "Tedesco",
+      "coach": "Raffaele Palladino",
+      "coach_last": "Palladino",
       "league": "Serie A"
     },
     {
@@ -1085,8 +860,8 @@
       "name": "Parma Calcio 1913",
       "shortName": "Parma",
       "tla": "PAR",
-      "coach": "Carlos Cuesta",
-      "coach_last": "Carlos Cuesta",
+      "coach": "Alberto Gilardino",
+      "coach_last": "Gilardino",
       "league": "Serie A"
     },
     {
@@ -1101,16 +876,16 @@
       "name": "Udinese Calcio",
       "shortName": "Udinese",
       "tla": "UDI",
-      "coach": "Kosta Runjaić",
-      "coach_last": "Runjaic",
+      "coach": "Paolo Zanetti",
+      "coach_last": "Zanetti",
       "league": "Serie A"
     },
     {
       "name": "Venezia FC",
       "shortName": "Venezia FC",
       "tla": "VEN",
-      "coach": "Giovanni Stroppa",
-      "coach_last": "Stroppa",
+      "coach": "Davide  Nicola",
+      "coach_last": "",
       "league": "Serie A"
     },
     {
@@ -1125,8 +900,8 @@
       "name": "US Sassuolo Calcio",
       "shortName": "Sassuolo",
       "tla": "SAS",
-      "coach": "Alberto Aquilani",
-      "coach_last": "Aquilani",
+      "coach": "Roberto D'Aversa",
+      "coach_last": "D'Aversa",
       "league": "Serie A"
     },
     {
@@ -1341,16 +1116,16 @@
       "name": "CA Osasuna",
       "shortName": "Osasuna",
       "tla": "OSA",
-      "coach": "Luis Ramis",
-      "coach_last": "Ramis",
+      "coach": "Jagoba Arrasate",
+      "coach_last": "Jagoba Arrasate",
       "league": "La Liga"
     },
     {
       "name": "RCD Espanyol de Barcelona",
       "shortName": "Espanyol",
       "tla": "ESP",
-      "coach": "Manolo González",
-      "coach_last": "Manolo González",
+      "coach": "Eder Sarabia",
+      "coach_last": "Eder Sarabia",
       "league": "La Liga"
     },
     {
@@ -1429,8 +1204,8 @@
       "name": "Valencia CF",
       "shortName": "Valencia",
       "tla": "VAL",
-      "coach": "Carlos Corberán",
-      "coach_last": "Corberán",
+      "coach": "Javier Aguirre",
+      "coach_last": "Aguirre",
       "league": "La Liga"
     },
     {
@@ -1581,8 +1356,8 @@
       "name": "Borussia Mönchengladbach",
       "shortName": "M'gladbach",
       "tla": "BMG",
-      "coach": "Eugen Polański",
-      "coach_last": "Polański",
+      "coach": "Alexander Blessin",
+      "coach_last": "Blessin",
       "league": "Bundesliga"
     },
     {
@@ -1597,8 +1372,8 @@
       "name": "1. FC Union Berlin",
       "shortName": "Union Berlin",
       "tla": "UNB",
-      "coach": "Mauro Lustrinelli",
-      "coach_last": "Lustrinelli",
+      "coach": "Jess Thorup",
+      "coach_last": "Thorup",
       "league": "Bundesliga"
     },
     {
@@ -1770,5 +1545,5 @@
       "league": "Ligue 1"
     }
   ],
-  "teams_updated": "2026-12-08T05:42:39.342774+00:00"
+  "teams_updated": "2026-12-09T07:43:32.829128+00:00"
 }
