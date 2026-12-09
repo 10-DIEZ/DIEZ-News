@@ -1,11 +1,4 @@
 data_ita,ora_ita,coppa,fase,casa,ospite,classe_casa,classe_ospite,tipo,casa_id,ospite_id,id_evento
-08/12/2026,18:45,Champions League,Fase campionato,Villarreal,Sabah FK,T5,ALTRE,T5-ALTRE,102,21922,401915372
-08/12/2026,21:00,Champions League,Fase campionato,AS Roma,Sporting CP,T5,FD,T5-FD,104,2250,401915288
-08/12/2026,21:00,Champions League,Fase campionato,Aston Villa,Paris Saint-Germain,T5,T5,T5-T5,362,160,401915286
-08/12/2026,21:00,Champions League,Fase campionato,Barcelona,Manchester City,T5,T5,T5-T5,83,382,401915285
-08/12/2026,21:00,Champions League,Fase campionato,Bayern Munich,Slavia Prague,T5,ALTRE,T5-ALTRE,132,494,401915284
-08/12/2026,21:00,Champions League,Fase campionato,Manchester United,RB Leipzig,T5,T5,T5-T5,360,11420,401915371
-08/12/2026,21:00,Champions League,Fase campionato,Napoli,Club Brugge,T5,FD,T5-FD,114,570,401915287
 09/12/2026,18:45,Champions League,Fase campionato,Real Betis,Como,T5,T5,T5-T5,244,2572,401915283
 09/12/2026,21:00,Champions League,Fase campionato,Arsenal,Real Madrid,T5,T5,T5-T5,359,86,401915367
 09/12/2026,21:00,Champions League,Fase campionato,Borussia Dortmund,Internazionale,T5,T5,T5-T5,124,110,401915368

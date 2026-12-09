@@ -251,17 +251,17 @@ Europa League,2026/27,Fase campionato,26/11/2026,21:00,si,STATUS_FULL_TIME,Spart
 Europa League,2026/27,Fase campionato,26/11/2026,21:00,si,STATUS_FULL_TIME,Sunderland,Jagiellonia Bialystok,1,1,16,12,7,5,8,3,15,11,50.1,49.9,366,11505,401915513
 Europa League,2026/27,Fase campionato,26/11/2026,21:00,si,STATUS_FULL_TIME,TSG Hoffenheim,SK Sturm Graz,3,1,24,12,7,6,10,4,13,16,61.6,38.4,7911,3746,401915515
 Europa League,2026/27,Fase campionato,26/11/2026,21:00,si,STATUS_FULL_TIME,Torreense,Celtic,1,2,11,14,3,6,3,7,11,16,38.2,61.8,21615,256,401915512
-Champions League,2026/27,Fase campionato,08/12/2026,18:45,no,STATUS_SCHEDULED,Viking FK,Feyenoord Rotterdam,,,,,,,,,,,,,510,142,401915290
-Champions League,2026/27,Fase campionato,08/12/2026,18:45,no,STATUS_SCHEDULED,Villarreal,Sabah FK,,,,,,,,,,,,,102,21922,401915372
-Champions League,2026/27,Fase campionato,08/12/2026,21:00,no,STATUS_SCHEDULED,AEK Athens,Galatasaray,,,,,,,,,,,,,887,432,401915289
-Champions League,2026/27,Fase campionato,08/12/2026,21:00,no,STATUS_SCHEDULED,AS Roma,Sporting CP,,,,,,,,,,,,,104,2250,401915288
-Champions League,2026/27,Fase campionato,08/12/2026,21:00,no,STATUS_SCHEDULED,Aston Villa,Paris Saint-Germain,,,,,,,,,,,,,362,160,401915286
-Champions League,2026/27,Fase campionato,08/12/2026,21:00,no,STATUS_SCHEDULED,Barcelona,Manchester City,,,,,,,,,,,,,83,382,401915285
-Champions League,2026/27,Fase campionato,08/12/2026,21:00,no,STATUS_SCHEDULED,Bayern Munich,Slavia Prague,,,,,,,,,,,,,132,494,401915284
-Champions League,2026/27,Fase campionato,08/12/2026,21:00,no,STATUS_SCHEDULED,Manchester United,RB Leipzig,,,,,,,,,,,,,360,11420,401915371
-Champions League,2026/27,Fase campionato,08/12/2026,21:00,no,STATUS_SCHEDULED,Napoli,Club Brugge,,,,,,,,,,,,,114,570,401915287
-Champions League,2026/27,Fase campionato,09/12/2026,18:45,no,STATUS_SCHEDULED,Real Betis,Como,,,,,,,,,,,,,244,2572,401915283
-Champions League,2026/27,Fase campionato,09/12/2026,18:45,no,STATUS_SCHEDULED,Slovan Bratislava,Shakhtar Donetsk,,,,,,,,,,,,,521,493,401915282
+Champions League,2026/27,Fase campionato,08/12/2026,18:45,si,STATUS_FULL_TIME,Viking FK,Feyenoord Rotterdam,3,2,22,21,8,6,4,5,15,14,42.3,57.7,510,142,401915290
+Champions League,2026/27,Fase campionato,08/12/2026,18:45,si,STATUS_FULL_TIME,Villarreal,Sabah FK,4,2,25,14,10,6,7,3,12,11,60.3,39.7,102,21922,401915372
+Champions League,2026/27,Fase campionato,08/12/2026,21:00,si,STATUS_FULL_TIME,AEK Athens,Galatasaray,3,3,14,23,5,6,5,5,9,14,48.4,51.6,887,432,401915289
+Champions League,2026/27,Fase campionato,08/12/2026,21:00,si,STATUS_FULL_TIME,AS Roma,Sporting CP,0,0,13,13,3,4,6,4,21,15,57.2,42.8,104,2250,401915288
+Champions League,2026/27,Fase campionato,08/12/2026,21:00,si,STATUS_FULL_TIME,Aston Villa,Paris Saint-Germain,1,1,20,13,7,1,7,5,10,10,36.8,63.2,362,160,401915286
+Champions League,2026/27,Fase campionato,08/12/2026,21:00,si,STATUS_FULL_TIME,Barcelona,Manchester City,2,1,16,8,6,6,5,4,14,18,57.5,42.5,83,382,401915285
+Champions League,2026/27,Fase campionato,08/12/2026,21:00,si,STATUS_FULL_TIME,Bayern Munich,Slavia Prague,3,5,23,7,9,5,13,1,6,2,71.4,28.6,132,494,401915284
+Champions League,2026/27,Fase campionato,08/12/2026,21:00,si,STATUS_FULL_TIME,Manchester United,RB Leipzig,1,1,8,28,5,7,2,5,17,16,51.4,48.6,360,11420,401915371
+Champions League,2026/27,Fase campionato,08/12/2026,21:00,si,STATUS_FULL_TIME,Napoli,Club Brugge,2,1,18,19,7,7,4,6,9,7,42.9,57.1,114,570,401915287
+Champions League,2026/27,Fase campionato,09/12/2026,18:45,no,STATUS_SECOND_HALF,Real Betis,Como,,,,,,,,,,,,,244,2572,401915283
+Champions League,2026/27,Fase campionato,09/12/2026,18:45,no,STATUS_SECOND_HALF,Slovan Bratislava,Shakhtar Donetsk,,,,,,,,,,,,,521,493,401915282
 Champions League,2026/27,Fase campionato,09/12/2026,21:00,no,STATUS_SCHEDULED,Arsenal,Real Madrid,,,,,,,,,,,,,359,86,401915367
 Champions League,2026/27,Fase campionato,09/12/2026,21:00,no,STATUS_SCHEDULED,Borussia Dortmund,Internazionale,,,,,,,,,,,,,124,110,401915368
 Champions League,2026/27,Fase campionato,09/12/2026,21:00,no,STATUS_SCHEDULED,LASK Linz,Fenerbahce,,,,,,,,,,,,,4411,436,401915281
