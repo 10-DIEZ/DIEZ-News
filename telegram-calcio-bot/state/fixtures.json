@@ -133,7 +133,7 @@
       "home": "Rayo Vallecano de Madrid",
       "away": "Athletic Club",
       "kickoff": "2026-12-09T19:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "CL",
@@ -1401,5 +1401,5 @@
       "league": "Ligue 1"
     }
   ],
-  "teams_updated": "2026-12-09T07:43:32.829128+00:00"
+  "teams_updated": "2026-12-10T20:57:58.785453+00:00"
 }
