@@ -93,9 +93,13 @@ serve tenere niente acceso.
 
 ## Bot quote (argomento «📈 Quote» del gruppo)
 
-Segue le quote dei 5 campionati e delle coppe europee (Champions, Europa e
-Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
-`ODDSPAPI_API_KEY`), con le quote di **Pinnacle** (il riferimento).
+Segue le quote dei 5 campionati con OddsPapi (piano gratuito, 250 chiamate al
+mese, secret `ODDSPAPI_API_KEY`), con le quote di **Pinnacle** (il riferimento).
+Le coppe europee (Champions, Europa e Conference League) **dall'11/12/2026 le
+segue solo il bot di tuo fratello** («🏆 Quote coppe e B», vedi sotto): nella
+prima settimana con tutti e due (8-10 dicembre) avevano controllato le stesse
+32 partite, 28 con lo stesso verdetto, e gli avvisi arrivavano doppi. Per
+rimetterle anche qui: `CUPS_IN_CAMPIONATI = True` in `monitor_quote.py`.
 
 > Dal 20/11/2026 OddsPapi dà lo storico gratis **solo per le partite finite**
 > (per quelle da giocare risponde «Restricted access to historical odds»).
@@ -116,8 +120,8 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
   lettura dei 45 minuti da meno di 45 minuti vale quella) e a inizio turno lo
   dice con un messaggio breve. Una partita letta per la prima volta dopo
   l'apertura parte dalla sua prima lettura.
-- **Coppe europee** (⭐ Champions, 🟠 Europa e 🟢 Conference League): le
-  partite arrivano dall'elenco OddsPapi, letto ogni **domenica alle 15** (scopre
+- **Coppe europee** (⭐ Champions, 🟠 Europa e 🟢 Conference League), qui
+  fino all'11/12/2026 e adesso solo nel bot coppe: le partite arrivano dall'elenco OddsPapi, letto ogni **domenica alle 15** (scopre
   le partite della settimana ed è l'apertura del martedì), poi lunedì e
   martedì alle 15 (apertura di mercoledì e giovedì). Champions tutte le
   partite; Europa e Conference (dal 21/11/2026) solo quelle con almeno una
@@ -269,11 +273,11 @@ Conference League) con OddsPapi (piano gratuito, 250 chiamate al mese, secret
 - **Numeri per tarare**: ogni partita controllata lascia la forza e i suoi
   pezzi in `state/quote_state.json` (`stats`).
 - **Consumo**: ogni lettura delle quote di adesso è una chiamata delle 250:
-  circa 22 orari d'inizio per weekend di campionato, 6-7 per settimana di
-  coppe, le aperture delle 15 (3-4 a settimana), Sbobet e Singbet (2 a inizio
-  turno, 1 per segnale forte) e gli ultimi minuti dei segnali forti, più i
-  nomi delle squadre nuove e l'elenco dei mercati: **circa 200-210 chiamate al
-  mese**. Le chiamate «in più» (Sbobet e Singbet, ultimi minuti) partono solo
+  circa 22 orari d'inizio per weekend di campionato, le aperture delle 15
+  (2-3 a settimana), Sbobet e Singbet (2 a inizio turno, 1 per segnale forte)
+  e gli ultimi minuti dei segnali forti, più i nomi delle squadre nuove e
+  l'elenco dei mercati: **circa 165 chiamate al mese** (con le coppe, fino
+  all'11/12/2026, circa 200-210: una settimana di coppe ne usava una ventina). Le chiamate «in più» (Sbobet e Singbet, ultimi minuti) partono solo
   se a fine mese ne restano almeno 6 per ogni giorno che manca
   (`OPTIONAL_PER_DAY`): le letture dei 45 minuti hanno sempre la precedenza.
   Togliere partite di Europa e Conference fa risparmiare poco: si paga per
@@ -314,8 +318,9 @@ segreti) e un bot Telegram suo, nello stesso gruppo, in un argomento suo
 nel suo repository (`state/`) e una volta al giorno una copia di sicurezza di
 DIEZ-News (`copia-diez/`, tutto tranne il registro delle notizie).
 
-- **Partite**: ⭐ Champions, 🟠 Europa e 🟢 Conference League (come qui: Europa e
-  Conference solo con squadre dei 5 campionati) e 🇮🇹 **Serie B**, tutte dall'elenco
+- **Partite**: ⭐ Champions, 🟠 Europa e 🟢 Conference League (Europa e
+  Conference solo con squadre dei 5 campionati; dall'11/12/2026 le coppe le segue
+  solo questo bot) e 🇮🇹 **Serie B**, tutte dall'elenco
   OddsPapi e lette insieme con una chiamata. L'elenco si legge sempre la domenica
   e il mercoledì alle 15 (la Serie B del fine settimana).
 - **Il mercato pesa di più** (i fogli delle coppe ci sono dal 28/11/2026, ma
@@ -394,5 +399,5 @@ Tutto in `config.py`:
   (dal 14/12/2026 100 richieste al giorno per modello), per questo le notizie
   vanno a gruppi e il bot tiene il conto delle richieste rimaste; football-data,
   Telegram, cron-job.org e GitHub Actions (repository pubblico) hanno margine
-  ampio; OddsPapi usa circa 200-210 chiamate al mese su 250 (vedi «Consumo»
+  ampio; OddsPapi usa circa 165 chiamate al mese su 250 (vedi «Consumo»
   nella parte del bot quote).

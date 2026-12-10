@@ -1,5 +1,6 @@
 """
-Bot QUOTE: come si muovono le quote dei 5 campionati e delle coppe europee (OddsPapi, piano gratuito).
+Bot QUOTE: come si muovono le quote dei 5 campionati (OddsPapi, piano gratuito). Le coppe europee dal
+11/12/2026 le segue solo il profilo "coppe", il bot di tuo fratello (CUPS_IN_CAMPIONATI).
 
 COSA FA
 - 45 minuti prima di ogni orario d'inizio (le formazioni ufficiali escono circa
@@ -61,7 +62,8 @@ COSA FA
   lettura per i 5 campionati, una per le coppe; se c'e' una lettura dei 45
   minuti da meno di 45 minuti vale quella) e a inizio turno lo dice con un
   messaggio breve.
-- COPPE (Champions, Europa e Conference League): le partite arrivano
+- COPPE (Champions, Europa e Conference League), dal 11/12/2026 solo nel
+  profilo coppe (prima anche qui, CUPS_IN_CAMPIONATI): le partite arrivano
   dall'elenco OddsPapi, letto ogni DOMENICA alle 15 (scopre le partite della
   settimana ed e' l'apertura di quelle del martedi'), poi lunedi' e martedi'
   alle 15 (apertura di mercoledi' e giovedi'). Champions tutte le partite;
@@ -88,10 +90,10 @@ PROFILI (dal 22/11/2026, variabile QUOTE_PROFILE):
   prende, senza chiamate, dallo stato di questo bot (state/quote_state.json, solo letto).
 
 QUANTO CONSUMA: ogni lettura delle quote di adesso e' 1 chiamata delle 250 al
-mese: circa 22 orari d'inizio per weekend di campionato, 6-7 per settimana di
-coppe, le aperture delle 15 (3-4 a settimana), Sbobet e Singbet (2 a inizio
-turno e 1 per segnale forte) e gli ultimi minuti dei segnali forti: circa
-200-210 chiamate al mese. Le chiamate "in
+mese: circa 22 orari d'inizio per weekend di campionato, le aperture delle 15
+(2-3 a settimana), Sbobet e Singbet (2 a inizio turno e 1 per segnale forte) e
+gli ultimi minuti dei segnali forti: circa 165 chiamate al mese (con le coppe,
+fino all'11/12/2026, 200-210). Le chiamate "in
 piu'" (ultimi minuti, riletture) partono solo se ne restano OPTIONAL_PER_DAY
 per ogni giorno che manca a fine mese; un contatore (allineato a quello
 dell'account) non fa mai superare il limite. Lo storico gratis delle partite
@@ -154,7 +156,8 @@ from utils import send_telegram_message, telegram_api
 ROME = ZoneInfo("Europe/Rome")
 API_BASE = "https://api.oddspapi.io/v4"
 API_KEY = os.environ.get("ODDSPAPI_API_KEY", "").strip()
-# Profilo (dal 22/11/2026). "campionati" = il bot di sempre (5 campionati e coppe, con i fogli Excel).
+# Profilo (dal 22/11/2026). "campionati" = il bot di sempre (5 campionati, con i fogli Excel; le coppe fino
+# all'11/12/2026, poi solo nel bot coppe).
 # "coppe" = il bot di tuo fratello, nel suo repository e con la sua chiave: Champions, Europa, Conference e
 # Serie B (dove non ci sono i fogli e il mercato pesa di piu'): avviso da 3/10, Sbobet e Singbet su ogni avviso,
 # quadro di tutte le partite dell'orario, argomento suo. Lo stato sta nella cartella QUOTE_STATE_DIR.
@@ -198,17 +201,26 @@ CUPS_Q = {
 # football-data non ce l'ha) e si leggono insieme alle coppe, con una chiamata. Paese controllato: "Serie B" c'e'
 # anche in altri paesi.
 SERIE_B_Q = {"SB": {"name": "Serie B", "flag": "🇮🇹", "country": "italy", "names": ("serie b",), "id": 53}}
+CUP_INFO = dict(CUPS_Q)         # nomi e bandiere delle 3 coppe per i testi, anche quando questo bot non le segue
+# Coppe nel bot campionati: dal 11/12/2026 NO, le segue solo il bot di tuo fratello («🏆 Quote coppe e B»). Nella
+# prima settimana con tutti e due (8-10/12) avevano controllato le stesse 32 partite, 28 con lo stesso verdetto:
+# avvisi doppi. True = di nuovo anche qui (es. se il bot coppe si ferma): torna tutto com'era (elenco della domenica,
+# apertura, avvisi, soglia delle serate piene).
+CUPS_IN_CAMPIONATI = False
 if COPPE:
     LEAGUES_Q = {}
     CUPS_Q = {**CUPS_Q, **SERIE_B_Q}
+elif not CUPS_IN_CAMPIONATI:
+    CUPS_Q = {}
 COMPS_Q = {**LEAGUES_Q, **CUPS_Q}
 CUPS_ONLY_TOP5 = False          # coppe: True = solo le partite con almeno una squadra dei 5 campionati; False = tutte...
 CUPS_TOP5_MONTHS = (7, 8)       # ...ma a luglio e agosto (preliminari: anche 80-90 partite il giovedi') solo quelle
 CUPS_TOP5_ONLY = ("EL", "ECL")  # Europa e Conference League (dal 21/11/2026): solo le partite con almeno una squadra
                                 # dei 5 campionati, tutto l'anno; la Champions tutta
 CUP_DISCOVERY_DAY = 6           # domenica alle 15: si leggono sempre le coppe (scopre le partite della settimana)
-CUP_DISCOVERY_DAYS = (CUP_DISCOVERY_DAY, 2) if COPPE else (CUP_DISCOVERY_DAY,)  # profilo coppe: anche il mercoledi'
-                                # (la Serie B del fine settimana: e' anche l'apertura delle partite del venerdi')
+CUP_DISCOVERY_DAYS = (((CUP_DISCOVERY_DAY, 2) if COPPE else (CUP_DISCOVERY_DAY,))   # profilo coppe: anche il
+                      if CUPS_Q else ())   # mercoledi' (la Serie B del fine settimana: e' anche l'apertura delle
+                                # partite del venerdi'); senza coppe niente lettura della domenica
 CUP_REREAD = False              # rilettura delle 11 (spenta dal 21/11/2026: le letture delle 15 e dei 45 minuti
 CUP_REREAD_HOUR = 11            #  aggiornano gia' l'elenco)
 CUP_REREAD_AHEAD_HOURS = 36
@@ -331,7 +343,9 @@ TOPIC_NAME = "🏆 Quote coppe e B" if COPPE else "📈 Quote"
 TOPIC_COLOR = 16766590 if COPPE else 9367192    # giallo / verde
 KEEP_DAYS = 8                   # partite finite tenute nello stato una settimana (per "rivedi")
 LEGEND_VERSION = 13 if COPPE else 12   # se cambia, la legenda viene rimandata una volta (13/12 = avviso 45 minuti
-                                # prima; 12/11 = avviso snello, senza 🔎, ✅ con quello che si muove;
+                                # prima; 11/12/2026: dai campionati tolte le righe delle coppe, senza rimandarla
+                                # per cosi' poco: arriva con il prossimo cambio; 12/11 = avviso snello, senza 🔎, ✅
+                                # con quello che si muove;
                                 # 11 = coppe con il ✅; 10 = 🔎 perche', niente 📰;
                                 # 9 = ✅ niente da segnalare;
                                 # 8 = riga 🔁 altri book;
@@ -3102,9 +3116,11 @@ LEGEND = ("📖 <b>Come leggere i messaggi delle quote</b>\n\n"
           + (f"• ore {RIEPILOGO_HOUR}: <b>riepilogo</b> delle partite di domani, un messaggio per campionato o coppa\n"
              if RIEPILOGO_AUTO else "") +
           f"• {RIDOSSO_MINUTES} minuti prima della partita (formazioni uscite): solo se un movimento ha "
-          f"<b>forza {FORZA_MIN_AVVISO}/10 o più</b>. Per {CUPS_Q['EL']['flag']} Europa e {CUPS_Q['ECL']['flag']} "
-          f"Conference League, nelle sere con più di {CUP_BUSY_MATCHES} partite, solo <b>da {FORZA_MIN_BUSY}/10</b>. "
-          "Gli avvisi della stessa ora arrivano dal più forte\n"
+          f"<b>forza {FORZA_MIN_AVVISO}/10 o più</b>. "
+          + (f"Per {CUP_INFO['EL']['flag']} Europa e {CUP_INFO['ECL']['flag']} Conference League, nelle sere con più "
+             f"di {CUP_BUSY_MATCHES} partite, solo <b>da {FORZA_MIN_BUSY}/10</b>. "
+             if set(CUP_BUSY_CODES) & set(CUPS_Q) else "")
+          + "Gli avvisi della stessa ora arrivano dal più forte\n"
           + ("• insieme agli avvisi, 🕒 il <b>quadro dell'orario</b>: tutte le partite di quell'orario con le quote di "
              "adesso e le frecce dall'apertura, anche quelle sotto la soglia\n" if QUADRO_ORARIO else "")
           + ("• le partite di quell'orario senza avviso arrivano insieme in un messaggio ✅ <b>niente da segnalare</b> "
@@ -3118,11 +3134,13 @@ LEGEND = ("📖 <b>Come leggere i messaggi delle quote</b>\n\n"
           "• le quote sono di <b>Pinnacle</b>, lette all'apertura e a ogni orario d'inizio (OddsPapi non dà più "
           "gratis lo storico delle partite da giocare): il grafico ha un punto per ogni lettura\n"
           f"• <b>apertura</b>: per ogni partita le quote delle {APERTURA_HOUR} di <b>due giorni prima</b> (mercoledì "
-          "per il venerdì, giovedì per il sabato, venerdì per la domenica, sabato per il lunedì; coppe allo stesso "
-          "modo): stessa finestra per tutte. A inizio turno un messaggio breve con le partite\n"
-          f"• coppe: {CUPS_Q['CL']['flag']} Champions tutte le partite, {CUPS_Q['EL']['flag']} Europa e "
-          f"{CUPS_Q['ECL']['flag']} Conference solo quelle con squadre dei 5 campionati"
-          + (f"; {SERIE_B_Q['SB']['flag']} Serie B tutte le partite" if COPPE else "") + "\n"
+          "per il venerdì, giovedì per il sabato, venerdì per la domenica, sabato per il lunedì"
+          + ("; coppe allo stesso modo" if CUPS_Q else "")
+          + "): stessa finestra per tutte. A inizio turno un messaggio breve con le partite\n"
+          + (f"• coppe: {CUP_INFO['CL']['flag']} Champions tutte le partite, {CUP_INFO['EL']['flag']} Europa e "
+             f"{CUP_INFO['ECL']['flag']} Conference solo quelle con squadre dei 5 campionati"
+             + (f"; {SERIE_B_Q['SB']['flag']} Serie B tutte le partite" if COPPE else "") + "\n"
+             if CUPS_Q else "")
           + ("• <b>ogni avviso</b>" if CONFIRM_FROM <= FORZA_MIN_AVVISO else f"• segnali forti ({FORZA_FORTE}/10 o più)")
           + ": confronto con <b>Sbobet e Singbet</b>. «3 book su 3» = tutti "
           "d'accordo; se uno non conferma la forza scende di 1, se nessuno di 2\n"
@@ -3372,10 +3390,10 @@ def apertura_text(st: dict, soon: list, when: datetime, n: int, kind: str) -> st
                 f"di due giorni prima ({pairs})")
     cups, left = "", cup_matches(st, when, last)[1]
     if left:
-        cups = (f"{CUPS_Q['EL']['flag']} Europa e {CUPS_Q['ECL']['flag']} Conference: solo partite con squadre dei 5 "
+        cups = (f"{CUP_INFO['EL']['flag']} Europa e {CUP_INFO['ECL']['flag']} Conference: solo partite con squadre dei 5 "
                 f"campionati, {left} lasciate fuori · ")
     busy = sorted({m["ko"].astimezone(ROME).date() for m in soon if alert_floor(m, soon) == FORZA_MIN_BUSY})
-    strict = (f" ({CUPS_Q['EL']['flag']} Europa e {CUPS_Q['ECL']['flag']} Conference da {FORZA_MIN_BUSY}/10"
+    strict = (f" ({CUP_INFO['EL']['flag']} Europa e {CUP_INFO['ECL']['flag']} Conference da {FORZA_MIN_BUSY}/10"
               + (" " + " e ".join(day_text(datetime(d.year, d.month, d.day, 12, tzinfo=ROME)) for d in busy)
                  if len(busy) <= 2 else "") + ")") if busy else ""
     riep = f"Riepilogo alle {RIEPILOGO_HOUR} del giorno prima · " if RIEPILOGO_AUTO else ""
