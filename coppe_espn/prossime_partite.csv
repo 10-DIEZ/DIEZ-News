@@ -1,10 +1,4 @@
 data_ita,ora_ita,coppa,fase,casa,ospite,classe_casa,classe_ospite,tipo,casa_id,ospite_id,id_evento
-10/12/2026,21:00,Conference League,Fase campionato,Brighton & Hove Albion,AS Monaco,T5,T5,T5-T5,331,174,401915732
-10/12/2026,21:00,Europa League,Fase campionato,AC Milan,Sunderland,T5,T5,T5-T5,103,366,401915493
-10/12/2026,21:00,Europa League,Fase campionato,AFC Bournemouth,Viktoria Plzen,T5,ALTRE,T5-ALTRE,349,11706,401915488
-10/12/2026,21:00,Europa League,Fase campionato,Bayer Leverkusen,Besiktas,T5,FD,T5-FD,131,1895,401915492
-10/12/2026,21:00,Europa League,Fase campionato,Lyon,Union St.-Gilloise,T5,FD,T5-FD,167,5807,401915485
-10/12/2026,21:00,Europa League,Fase campionato,Real Sociedad,Torreense,T5,ALTRE,T5-ALTRE,89,21615,401915490
 17/12/2026,21:00,Conference League,Fase campionato,AS Monaco,Lincoln Red Imps,T5,ALTRE,T5-ALTRE,174,17856,401915627
 17/12/2026,21:00,Conference League,Fase campionato,Ajax Amsterdam,Getafe,FD,T5,T5-FD,139,2922,401915731
 17/12/2026,21:00,Conference League,Fase campionato,Atalanta,Mjällby AIF,T5,ALTRE,T5-ALTRE,105,20301,401915626
