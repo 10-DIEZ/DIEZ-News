@@ -1,33 +1,6 @@
 {
   "fixtures": [
     {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
-      "home": "Venezia FC",
-      "away": "US Sassuolo Calcio",
-      "kickoff": "2026-12-07T17:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
-      "home": "ACF Fiorentina",
-      "away": "Cagliari Calcio",
-      "kickoff": "2026-12-07T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PD",
-      "league": "La Liga",
-      "flag": "🇪🇸",
-      "home": "Sevilla FC",
-      "away": "Málaga CF",
-      "kickoff": "2026-12-07T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
       "competition": "CL",
       "league": "CL",
       "flag": "",
@@ -115,7 +88,7 @@
       "home": "Real Betis Balompié",
       "away": "Como 1907",
       "kickoff": "2026-12-09T17:45:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "CL",
@@ -124,7 +97,7 @@
       "home": "ŠK Slovan Bratislava",
       "away": "FK Shakhtar Donetsk",
       "kickoff": "2026-12-09T17:45:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -142,7 +115,7 @@
       "home": "Arsenal FC",
       "away": "Real Madrid CF",
       "kickoff": "2026-12-09T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "CL",
@@ -151,7 +124,7 @@
       "home": "Borussia Dortmund",
       "away": "FC Internazionale Milano",
       "kickoff": "2026-12-09T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "CL",
@@ -160,7 +133,7 @@
       "home": "PSV",
       "away": "Club Atlético de Madrid",
       "kickoff": "2026-12-09T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "CL",
@@ -169,7 +142,7 @@
       "home": "Liverpool FC",
       "away": "FC Porto",
       "kickoff": "2026-12-09T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "CL",
@@ -178,7 +151,7 @@
       "home": "Racing Club de Lens",
       "away": "FK Bodø/Glimt",
       "kickoff": "2026-12-09T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "CL",
@@ -187,7 +160,7 @@
       "home": "LASK Linz",
       "away": "Fenerbahçe SK",
       "kickoff": "2026-12-09T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "CL",
@@ -196,7 +169,7 @@
       "home": "VfB Stuttgart",
       "away": "Lille OSC",
       "kickoff": "2026-12-09T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "BL1",
