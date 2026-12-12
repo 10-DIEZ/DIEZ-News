@@ -4,87 +4,6 @@
       "competition": "CL",
       "league": "CL",
       "flag": "",
-      "home": "Villarreal CF",
-      "away": "Sabah FK",
-      "kickoff": "2026-12-08T17:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "CL",
-      "league": "CL",
-      "flag": "",
-      "home": "Viking FK",
-      "away": "Feyenoord Rotterdam",
-      "kickoff": "2026-12-08T17:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "CL",
-      "league": "CL",
-      "flag": "",
-      "home": "FC Barcelona",
-      "away": "Manchester City FC",
-      "kickoff": "2026-12-08T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "CL",
-      "league": "CL",
-      "flag": "",
-      "home": "Aston Villa FC",
-      "away": "Paris Saint-Germain FC",
-      "kickoff": "2026-12-08T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "CL",
-      "league": "CL",
-      "flag": "",
-      "home": "FC Bayern München",
-      "away": "SK Slavia Praha",
-      "kickoff": "2026-12-08T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "CL",
-      "league": "CL",
-      "flag": "",
-      "home": "SSC Napoli",
-      "away": "Club Brugge KV",
-      "kickoff": "2026-12-08T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "CL",
-      "league": "CL",
-      "flag": "",
-      "home": "AS Roma",
-      "away": "Sporting Clube de Portugal",
-      "kickoff": "2026-12-08T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "CL",
-      "league": "CL",
-      "flag": "",
-      "home": "Manchester United FC",
-      "away": "RB Leipzig",
-      "kickoff": "2026-12-08T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "CL",
-      "league": "CL",
-      "flag": "",
-      "home": "PAE AEK",
-      "away": "Galatasaray SK",
-      "kickoff": "2026-12-08T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "CL",
-      "league": "CL",
-      "flag": "",
       "home": "Real Betis Balompié",
       "away": "Como 1907",
       "kickoff": "2026-12-09T17:45:00Z",
@@ -187,7 +106,7 @@
       "home": "Udinese Calcio",
       "away": "Frosinone Calcio",
       "kickoff": "2026-12-11T19:45:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "FL1",
@@ -196,7 +115,7 @@
       "home": "AJ Auxerre",
       "away": "Toulouse FC",
       "kickoff": "2026-12-11T19:45:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -601,6 +520,33 @@
       "home": "RCD Espanyol de Barcelona",
       "away": "RC Celta de Vigo",
       "kickoff": "2026-12-14T20:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "Frosinone Calcio",
+      "away": "SS Lazio",
+      "kickoff": "2026-12-18T17:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "BL1",
+      "league": "Bundesliga",
+      "flag": "🇩🇪",
+      "home": "FC Bayern München",
+      "away": "SV Werder Bremen",
+      "kickoff": "2026-12-18T19:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "US Lecce",
+      "away": "FC Internazionale Milano",
+      "kickoff": "2026-12-18T19:45:00Z",
       "status": "TIMED"
     }
   ],
@@ -1374,5 +1320,5 @@
       "league": "Ligue 1"
     }
   ],
-  "teams_updated": "2026-12-10T20:57:58.785453+00:00"
+  "teams_updated": "2026-12-12T08:48:21.242536+00:00"
 }
