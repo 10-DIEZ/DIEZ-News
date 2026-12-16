@@ -1,195 +1,6 @@
 {
   "fixtures": [
     {
-      "competition": "PD",
-      "league": "La Liga",
-      "flag": "🇪🇸",
-      "home": "Levante UD",
-      "away": "Deportivo Alavés",
-      "kickoff": "2026-12-12T13:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
-      "home": "Cagliari Calcio",
-      "away": "Venezia FC",
-      "kickoff": "2026-12-12T14:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "BL1",
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "home": "SC Paderborn 07",
-      "away": "SV 07 Elversberg",
-      "kickoff": "2026-12-12T14:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "BL1",
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "home": "VfB Stuttgart",
-      "away": "1. FC Union Berlin",
-      "kickoff": "2026-12-12T14:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "BL1",
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "home": "Borussia Dortmund",
-      "away": "FC Augsburg",
-      "kickoff": "2026-12-12T14:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "BL1",
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "home": "1. FC Köln",
-      "away": "RB Leipzig",
-      "kickoff": "2026-12-12T14:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Ipswich Town FC",
-      "away": "Newcastle United FC",
-      "kickoff": "2026-12-12T15:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Liverpool FC",
-      "away": "Leeds United FC",
-      "kickoff": "2026-12-12T15:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Fulham FC",
-      "away": "Brentford FC",
-      "kickoff": "2026-12-12T15:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PD",
-      "league": "La Liga",
-      "flag": "🇪🇸",
-      "home": "Villarreal CF",
-      "away": "Rayo Vallecano de Madrid",
-      "kickoff": "2026-12-12T15:15:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "FL1",
-      "league": "Ligue 1",
-      "flag": "🇫🇷",
-      "home": "Paris Saint-Germain FC",
-      "away": "Paris FC",
-      "kickoff": "2026-12-12T16:15:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
-      "home": "US Lecce",
-      "away": "US Sassuolo Calcio",
-      "kickoff": "2026-12-12T17:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Manchester City FC",
-      "away": "Chelsea FC",
-      "kickoff": "2026-12-12T17:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PD",
-      "league": "La Liga",
-      "flag": "🇪🇸",
-      "home": "Málaga CF",
-      "away": "FC Barcelona",
-      "kickoff": "2026-12-12T17:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "BL1",
-      "league": "Bundesliga",
-      "flag": "🇩🇪",
-      "home": "Borussia Mönchengladbach",
-      "away": "Eintracht Frankfurt",
-      "kickoff": "2026-12-12T17:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
-      "home": "Como 1907",
-      "away": "Bologna FC 1909",
-      "kickoff": "2026-12-12T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "FL1",
-      "league": "Ligue 1",
-      "flag": "🇫🇷",
-      "home": "OGC Nice",
-      "away": "Racing Club de Lens",
-      "kickoff": "2026-12-12T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "FL1",
-      "league": "Ligue 1",
-      "flag": "🇫🇷",
-      "home": "Angers SCO",
-      "away": "RC Strasbourg Alsace",
-      "kickoff": "2026-12-12T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "FL1",
-      "league": "Ligue 1",
-      "flag": "🇫🇷",
-      "home": "Stade Brestois 29",
-      "away": "ES Troyes AC",
-      "kickoff": "2026-12-12T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "FL1",
-      "league": "Ligue 1",
-      "flag": "🇫🇷",
-      "home": "Le Havre AC",
-      "away": "Le Mans FC",
-      "kickoff": "2026-12-12T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PD",
-      "league": "La Liga",
-      "flag": "🇪🇸",
-      "home": "Real Betis Balompié",
-      "away": "Real Racing Club de Santander",
-      "kickoff": "2026-12-12T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
       "competition": "SA",
       "league": "Serie A",
       "flag": "🇮🇹",
@@ -367,7 +178,7 @@
       "home": "Atalanta BC",
       "away": "Genoa CFC",
       "kickoff": "2026-12-14T17:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "SA",
@@ -376,7 +187,7 @@
       "home": "Juventus FC",
       "away": "AC Monza",
       "kickoff": "2026-12-14T19:45:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
@@ -385,7 +196,7 @@
       "home": "Hull City AFC",
       "away": "Tottenham Hotspur FC",
       "kickoff": "2026-12-14T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
