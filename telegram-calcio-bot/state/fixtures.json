@@ -553,47 +553,47 @@
       "name": "Arsenal FC",
       "shortName": "Arsenal",
       "tla": "ARS",
-      "coach": "Mikel Arteta",
-      "coach_last": "Mikel Arteta",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Aston Villa FC",
       "shortName": "Aston Villa",
       "tla": "AVL",
-      "coach": "Unai Emery",
-      "coach_last": "Unai Emery",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Chelsea FC",
       "shortName": "Chelsea",
       "tla": "CHE",
-      "coach": "Xabi Alonso",
-      "coach_last": "Xabi Alonso",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Everton FC",
       "shortName": "Everton",
       "tla": "EVE",
-      "coach": "David Moyes",
-      "coach_last": "Moyes",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Fulham FC",
       "shortName": "Fulham",
       "tla": "FUL",
-      "coach": "Arbeloa",
-      "coach_last": "Arbeloa",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Liverpool FC",
       "shortName": "Liverpool",
       "tla": "LIV",
-      "coach": "Andoni Iraola",
+      "coach": "",
       "coach_last": "",
       "league": "Premier League"
     },
@@ -601,32 +601,32 @@
       "name": "Manchester City FC",
       "shortName": "Man City",
       "tla": "MCI",
-      "coach": "Enzo Maresca",
-      "coach_last": "Maresca",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Manchester United FC",
       "shortName": "Man United",
       "tla": "MUN",
-      "coach": "Michael Carrick",
-      "coach_last": "Carrick",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Newcastle United FC",
       "shortName": "Newcastle",
       "tla": "NEW",
-      "coach": "Matthias Jaissle",
-      "coach_last": "Jaissle",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Sunderland AFC",
       "shortName": "Sunderland",
       "tla": "SUN",
-      "coach": "Regis Le Bris",
-      "coach_last": "Le Bris",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
@@ -641,72 +641,72 @@
       "name": "Hull City AFC",
       "shortName": "Hull City",
       "tla": "HUL",
-      "coach": "Sergej Jakirović",
-      "coach_last": "Jakirović",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Leeds United FC",
       "shortName": "Leeds United",
       "tla": "LEE",
-      "coach": "Daniel Farke",
-      "coach_last": "Farke",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Ipswich Town FC",
       "shortName": "Ipswich Town",
       "tla": "IPS",
-      "coach": "Gary O'Neil",
-      "coach_last": "O'Neil",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Nottingham Forest FC",
       "shortName": "Nottingham",
       "tla": "NOT",
-      "coach": "Oliver Glasner",
-      "coach_last": "Glasner",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Crystal Palace FC",
       "shortName": "Crystal Palace",
       "tla": "CRY",
-      "coach": "Pierre Sage",
-      "coach_last": "Sage",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Brighton & Hove Albion FC",
       "shortName": "Brighton Hove",
       "tla": "BHA",
-      "coach": "Fabian Hürzeler",
-      "coach_last": "Hürzeler",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Brentford FC",
       "shortName": "Brentford",
       "tla": "BRE",
-      "coach": "Keith Andrews",
-      "coach_last": "Andrews",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "AFC Bournemouth",
       "shortName": "Bournemouth",
       "tla": "BOU",
-      "coach": "Marco Rose",
-      "coach_last": "Rose",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
       "name": "Coventry City FC",
       "shortName": "Coventry City",
       "tla": "COV",
-      "coach": "Frank Lampard",
-      "coach_last": "Lampard",
+      "coach": "",
+      "coach_last": "",
       "league": "Premier League"
     },
     {
@@ -1158,5 +1158,5 @@
       "league": "Ligue 1"
     }
   ],
-  "teams_updated": "2026-12-16T16:03:14.532028+00:00"
+  "teams_updated": "2026-12-17T21:17:26.023722+00:00"
 }
