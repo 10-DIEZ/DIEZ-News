@@ -7,7 +7,7 @@
       "home": "Frosinone Calcio",
       "away": "SS Lazio",
       "kickoff": "2026-12-18T17:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "BL1",
@@ -25,7 +25,7 @@
       "home": "US Lecce",
       "away": "FC Internazionale Milano",
       "kickoff": "2026-12-18T19:45:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "PL",
