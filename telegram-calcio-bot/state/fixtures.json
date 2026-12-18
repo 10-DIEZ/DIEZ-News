@@ -4,42 +4,6 @@
       "competition": "SA",
       "league": "Serie A",
       "flag": "🇮🇹",
-      "home": "Atalanta BC",
-      "away": "Genoa CFC",
-      "kickoff": "2026-12-14T17:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
-      "home": "Juventus FC",
-      "away": "AC Monza",
-      "kickoff": "2026-12-14T19:45:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Hull City AFC",
-      "away": "Tottenham Hotspur FC",
-      "kickoff": "2026-12-14T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PD",
-      "league": "La Liga",
-      "flag": "🇪🇸",
-      "home": "RCD Espanyol de Barcelona",
-      "away": "RC Celta de Vigo",
-      "kickoff": "2026-12-14T20:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "SA",
-      "league": "Serie A",
-      "flag": "🇮🇹",
       "home": "Frosinone Calcio",
       "away": "SS Lazio",
       "kickoff": "2026-12-18T17:30:00Z",
