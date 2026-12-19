@@ -16,7 +16,7 @@
       "home": "FC Bayern München",
       "away": "SV Werder Bremen",
       "kickoff": "2026-12-18T19:30:00Z",
-      "status": "FINISHED"
+      "status": "TIMED"
     },
     {
       "competition": "SA",
@@ -34,7 +34,7 @@
       "home": "Brentford FC",
       "away": "Newcastle United FC",
       "kickoff": "2026-12-19T12:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -61,7 +61,7 @@
       "home": "SV 07 Elversberg",
       "away": "Hamburger SV",
       "kickoff": "2026-12-19T14:30:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "BL1",
@@ -70,7 +70,7 @@
       "home": "Bayer 04 Leverkusen",
       "away": "Eintracht Frankfurt",
       "kickoff": "2026-12-19T14:30:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "BL1",
@@ -79,7 +79,7 @@
       "home": "1. FSV Mainz 05",
       "away": "1. FC Köln",
       "kickoff": "2026-12-19T14:30:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "BL1",
@@ -88,7 +88,7 @@
       "home": "FC Augsburg",
       "away": "SC Paderborn 07",
       "kickoff": "2026-12-19T14:30:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "PL",
@@ -97,7 +97,7 @@
       "home": "Leeds United FC",
       "away": "Fulham FC",
       "kickoff": "2026-12-19T15:00:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "PL",
@@ -106,7 +106,7 @@
       "home": "Manchester City FC",
       "away": "Hull City AFC",
       "kickoff": "2026-12-19T15:00:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "PL",
@@ -115,7 +115,7 @@
       "home": "AFC Bournemouth",
       "away": "Coventry City FC",
       "kickoff": "2026-12-19T15:00:00Z",
-      "status": "TIMED"
+      "status": "PAUSED"
     },
     {
       "competition": "PD",
