@@ -322,7 +322,7 @@
       "home": "Atalanta BC",
       "away": "SSC Napoli",
       "kickoff": "2026-12-20T19:45:00Z",
-      "status": "IN_PLAY"
+      "status": "FINISHED"
     },
     {
       "competition": "PD",
@@ -331,7 +331,7 @@
       "home": "RC Deportivo La Coruña",
       "away": "Real Madrid CF",
       "kickoff": "2026-12-20T20:00:00Z",
-      "status": "IN_PLAY"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
@@ -412,6 +412,33 @@
       "home": "Newcastle United FC",
       "away": "Manchester City FC",
       "kickoff": "2026-12-26T20:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PL",
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "home": "Coventry City FC",
+      "away": "Chelsea FC",
+      "kickoff": "2026-12-27T14:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PL",
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "home": "Manchester United FC",
+      "away": "Nottingham Forest FC",
+      "kickoff": "2026-12-27T16:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PL",
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "home": "Crystal Palace FC",
+      "away": "Arsenal FC",
+      "kickoff": "2026-12-27T19:00:00Z",
       "status": "TIMED"
     }
   ],
