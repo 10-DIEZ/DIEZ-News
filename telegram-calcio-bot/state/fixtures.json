@@ -179,6 +179,15 @@
       "away": "Chelsea FC",
       "kickoff": "2026-12-30T20:15:00Z",
       "status": "TIMED"
+    },
+    {
+      "competition": "PL",
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "home": "Leeds United FC",
+      "away": "Everton FC",
+      "kickoff": "2027-01-01T20:00:00Z",
+      "status": "TIMED"
     }
   ],
   "teams": [
