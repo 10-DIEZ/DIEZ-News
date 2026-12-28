@@ -70,7 +70,7 @@
       "home": "Coventry City FC",
       "away": "Chelsea FC",
       "kickoff": "2026-12-27T14:00:00Z",
-      "status": "FINISHED"
+      "status": "TIMED"
     },
     {
       "competition": "PL",
@@ -79,7 +79,7 @@
       "home": "Manchester United FC",
       "away": "Nottingham Forest FC",
       "kickoff": "2026-12-27T16:30:00Z",
-      "status": "FINISHED"
+      "status": "TIMED"
     },
     {
       "competition": "PL",
@@ -88,7 +88,7 @@
       "home": "Crystal Palace FC",
       "away": "Arsenal FC",
       "kickoff": "2026-12-27T19:00:00Z",
-      "status": "FINISHED"
+      "status": "TIMED"
     },
     {
       "competition": "PL",
@@ -376,6 +376,150 @@
       "home": "FC Lorient",
       "away": "AJ Auxerre",
       "kickoff": "2027-01-02T20:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "FC Internazionale Milano",
+      "away": "US Sassuolo Calcio",
+      "kickoff": "2027-01-03T11:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PD",
+      "league": "La Liga",
+      "flag": "🇪🇸",
+      "home": "Villarreal CF",
+      "away": "Sevilla FC",
+      "kickoff": "2027-01-03T13:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "Udinese Calcio",
+      "away": "Atalanta BC",
+      "kickoff": "2027-01-03T14:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "Como 1907",
+      "away": "US Lecce",
+      "kickoff": "2027-01-03T14:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PL",
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "home": "Chelsea FC",
+      "away": "Newcastle United FC",
+      "kickoff": "2027-01-03T14:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "FL1",
+      "league": "Ligue 1",
+      "flag": "🇫🇷",
+      "home": "Le Mans FC",
+      "away": "Olympique Lyonnais",
+      "kickoff": "2027-01-03T14:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PD",
+      "league": "La Liga",
+      "flag": "🇪🇸",
+      "home": "Real Madrid CF",
+      "away": "Getafe CF",
+      "kickoff": "2027-01-03T15:15:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "FL1",
+      "league": "Ligue 1",
+      "flag": "🇫🇷",
+      "home": "Paris FC",
+      "away": "Le Havre AC",
+      "kickoff": "2027-01-03T16:15:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "FL1",
+      "league": "Ligue 1",
+      "flag": "🇫🇷",
+      "home": "Lille OSC",
+      "away": "RC Strasbourg Alsace",
+      "kickoff": "2027-01-03T16:15:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PL",
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "home": "Manchester City FC",
+      "away": "Tottenham Hotspur FC",
+      "kickoff": "2027-01-03T16:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "Parma Calcio 1913",
+      "away": "SSC Napoli",
+      "kickoff": "2027-01-03T17:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PD",
+      "league": "La Liga",
+      "flag": "🇪🇸",
+      "home": "Real Racing Club de Santander",
+      "away": "Athletic Club",
+      "kickoff": "2027-01-03T17:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PD",
+      "league": "La Liga",
+      "flag": "🇪🇸",
+      "home": "Málaga CF",
+      "away": "Elche CF",
+      "kickoff": "2027-01-03T17:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "Bologna FC 1909",
+      "away": "Juventus FC",
+      "kickoff": "2027-01-03T19:45:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "FL1",
+      "league": "Ligue 1",
+      "flag": "🇫🇷",
+      "home": "Racing Club de Lens",
+      "away": "Paris Saint-Germain FC",
+      "kickoff": "2027-01-03T19:45:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PD",
+      "league": "La Liga",
+      "flag": "🇪🇸",
+      "home": "RC Celta de Vigo",
+      "away": "RC Deportivo La Coruña",
+      "kickoff": "2027-01-03T20:00:00Z",
       "status": "TIMED"
     }
   ],
