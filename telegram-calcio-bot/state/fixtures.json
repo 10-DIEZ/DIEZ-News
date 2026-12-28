@@ -70,7 +70,7 @@
       "home": "Coventry City FC",
       "away": "Chelsea FC",
       "kickoff": "2026-12-27T14:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
@@ -79,7 +79,7 @@
       "home": "Manchester United FC",
       "away": "Nottingham Forest FC",
       "kickoff": "2026-12-27T16:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
@@ -88,7 +88,7 @@
       "home": "Crystal Palace FC",
       "away": "Arsenal FC",
       "kickoff": "2026-12-27T19:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
