@@ -97,7 +97,7 @@
       "home": "Hull City AFC",
       "away": "Leeds United FC",
       "kickoff": "2026-12-29T19:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
@@ -106,7 +106,7 @@
       "home": "Tottenham Hotspur FC",
       "away": "Brighton & Hove Albion FC",
       "kickoff": "2026-12-29T19:30:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
@@ -115,7 +115,7 @@
       "home": "Everton FC",
       "away": "Manchester City FC",
       "kickoff": "2026-12-29T20:15:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "PL",
