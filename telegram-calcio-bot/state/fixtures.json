@@ -4,33 +4,6 @@
       "competition": "PL",
       "league": "Premier League",
       "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Coventry City FC",
-      "away": "Chelsea FC",
-      "kickoff": "2026-12-27T14:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Manchester United FC",
-      "away": "Nottingham Forest FC",
-      "kickoff": "2026-12-27T16:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Crystal Palace FC",
-      "away": "Arsenal FC",
-      "kickoff": "2026-12-27T19:00:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
       "home": "Hull City AFC",
       "away": "Leeds United FC",
       "kickoff": "2026-12-29T19:30:00Z",
@@ -538,6 +511,87 @@
       "home": "Sunderland AFC",
       "away": "Liverpool FC",
       "kickoff": "2027-01-05T20:15:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "Juventus FC",
+      "away": "Torino FC",
+      "kickoff": "2027-01-06T11:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "Frosinone Calcio",
+      "away": "Bologna FC 1909",
+      "kickoff": "2027-01-06T14:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "US Lecce",
+      "away": "Parma Calcio 1913",
+      "kickoff": "2027-01-06T14:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "Atalanta BC",
+      "away": "Como 1907",
+      "kickoff": "2027-01-06T17:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PL",
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "home": "Fulham FC",
+      "away": "Tottenham Hotspur FC",
+      "kickoff": "2027-01-06T19:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PL",
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "home": "Crystal Palace FC",
+      "away": "Chelsea FC",
+      "kickoff": "2027-01-06T19:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PL",
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "home": "Ipswich Town FC",
+      "away": "Coventry City FC",
+      "kickoff": "2027-01-06T19:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "SA",
+      "league": "Serie A",
+      "flag": "🇮🇹",
+      "home": "SS Lazio",
+      "away": "FC Internazionale Milano",
+      "kickoff": "2027-01-06T19:45:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PL",
+      "league": "Premier League",
+      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "home": "Leeds United FC",
+      "away": "Manchester City FC",
+      "kickoff": "2027-01-06T20:15:00Z",
       "status": "TIMED"
     }
   ],
@@ -1311,5 +1365,5 @@
       "league": "Ligue 1"
     }
   ],
-  "teams_updated": "2026-12-30T03:33:45.247504+00:00"
+  "teams_updated": "2026-12-31T03:43:32.878723+00:00"
 }
