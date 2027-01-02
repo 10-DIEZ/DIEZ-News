@@ -4,33 +4,6 @@
       "competition": "PL",
       "league": "Premier League",
       "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Hull City AFC",
-      "away": "Leeds United FC",
-      "kickoff": "2026-12-29T19:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Tottenham Hotspur FC",
-      "away": "Brighton & Hove Albion FC",
-      "kickoff": "2026-12-29T19:30:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
-      "home": "Everton FC",
-      "away": "Manchester City FC",
-      "kickoff": "2026-12-29T20:15:00Z",
-      "status": "FINISHED"
-    },
-    {
-      "competition": "PL",
-      "league": "Premier League",
-      "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
       "home": "Fulham FC",
       "away": "Arsenal FC",
       "kickoff": "2026-12-30T19:30:00Z",
@@ -97,7 +70,7 @@
       "home": "Leeds United FC",
       "away": "Everton FC",
       "kickoff": "2027-01-01T20:00:00Z",
-      "status": "TIMED"
+      "status": "FINISHED"
     },
     {
       "competition": "SA",
@@ -619,6 +592,24 @@
       "home": "Manchester United FC",
       "away": "Newcastle United FC",
       "kickoff": "2027-01-07T20:00:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "BL1",
+      "league": "Bundesliga",
+      "flag": "🇩🇪",
+      "home": "Borussia Dortmund",
+      "away": "1. FSV Mainz 05",
+      "kickoff": "2027-01-08T19:30:00Z",
+      "status": "TIMED"
+    },
+    {
+      "competition": "PD",
+      "league": "La Liga",
+      "flag": "🇪🇸",
+      "home": "Elche CF",
+      "away": "Getafe CF",
+      "kickoff": "2027-01-08T20:00:00Z",
       "status": "TIMED"
     }
   ],
