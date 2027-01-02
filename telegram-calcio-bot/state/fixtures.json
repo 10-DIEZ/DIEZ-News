@@ -79,7 +79,7 @@
       "home": "Cagliari Calcio",
       "away": "Genoa CFC",
       "kickoff": "2027-01-02T11:30:00Z",
-      "status": "TIMED"
+      "status": "IN_PLAY"
     },
     {
       "competition": "PL",
@@ -1383,5 +1383,5 @@
       "league": "Ligue 1"
     }
   ],
-  "teams_updated": "2027-01-01T03:50:07.710308+00:00"
+  "teams_updated": "2027-01-02T12:21:12.390998+00:00"
 }
